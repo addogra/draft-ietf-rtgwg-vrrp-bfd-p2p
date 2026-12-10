@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-08T09:50:39.358403+00:00",
+  "timestamp": "2026-12-10T13:00:25.149669+00:00",
   "repo": "addogra/draft-ietf-rtgwg-vrrp-bfd-p2p",
   "labels": [
     {
@@ -50,5 +50,32 @@
     }
   ],
   "issues": [],
-  "pulls": []
+  "pulls": [
+    {
+      "number": 1,
+      "id": "PR_kwDOIunMR88AAAABVuxP2A",
+      "title": "Prepare draft-ietf-rtgwg-vrrp-bfd-p2p-06 for review",
+      "url": "https://github.com/addogra/draft-ietf-rtgwg-vrrp-bfd-p2p/pull/1",
+      "state": "OPEN",
+      "author": "addogra",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "## Changes in -06\n\n- State that the document updates RFC 9568 and use the complete BCP 14 requirements-language text.\n- Retain the Type 2 BACKUP ADVERTISEMENT defined in -05. No other packet types are added.\n- Specify Type 2 sender and receiver behavior: interface MAC source, 1\u20134095 centisecond interval range, Priority 0 withdrawal, packet validation, and exclusion of the current Active peer from Backup processing.\n- Define peer-table contents and lifetime: Active and Backup roles, self exclusion, independent per-peer advertisement intervals, independent Backup expiry timers, and removal rules that do not alter `Active_Down_Timer`.\n- Define deterministic Critical Backup selection by VRRP priority and primary IPvX address. The Active Router ranks learned Backup peers; each Backup Router ranks the learned peers and itself.\n- Clarify Critical BFD Session behavior. Only the selected Critical Backup can react to a valid Up-to-Down event for the current Active peer, and it shortens `Active_Down_Timer` to `Skew_Time` instead of immediately entering Active state. Other Backup Routers and the Active Router do not change VRRP state because of that event.\n- Exclude local or remote AdminDown and stale BFD events from accelerated failover. Keep native VRRP timer processing active as the fallback.\n- Define BFD client attachment and detachment for shared sessions, including safe handling when the final client detaches.\n- Update the existing RFC-style state machine only where required for `Active_Peer` tracking, Type 2 processing, timer handling, Critical Backup changes, BFD binding changes, and clean shutdown. Correct the inherited gratuitous ARP and IPv6 Neighbor Advertisement actions to match RFC 9568 behavior.\n- Clarify operational scope: BFD must provide a useful detection-time advantage and share fate with the protected path; manually configured peers and VRRPv2 changes are outside this specification.\n- Refine the IANA request for the 4-bit VRRP Packet Types registry, including Type 1 ADVERTISEMENT, Type 2 BACKUP ADVERTISEMENT, unassigned values, and Specification Required guidance.\n- Expand security text for unauthenticated peer discovery, forged priority or withdrawal messages, on-link attacks, resource limits, and fallback to native VRRP timers during state exhaustion.\n- Revise the implementation-status statement to record the previously reported prototype without claiming independent verification.\n- Apply terminology, grammar, reference, and author-URI corrections throughout the draft.\n\n## Review files\n\n- Update the canonical editor source with the proposed -06 text.\n- Add frozen -06 XML and plain-text review files.\n- Add the IETF HTML diff from -05 to -06.\n\n## Validation\n\n- `xmllint`: both XML files are well formed.\n- `xml2rfc`: the -06 XML renders successfully.\n- `idnits`: 0 errors, 0 flaws, and 0 warnings.\n- `git diff --check`: passed.\n\n## Scope\n\nThis PR is for author review only. It does not submit the draft to the IETF Datatracker or create a release tag.\n",
+      "createdAt": "2026-12-10T11:24:00Z",
+      "updatedAt": "2026-12-10T11:27:42Z",
+      "baseRepository": "addogra/draft-ietf-rtgwg-vrrp-bfd-p2p",
+      "baseRefName": "main",
+      "baseRefOid": "8d12bb855406505c805c08d44adcde5ffac93ebf",
+      "headRepository": "addogra/draft-ietf-rtgwg-vrrp-bfd-p2p",
+      "headRefName": "review/draft-ietf-rtgwg-vrrp-bfd-p2p-06",
+      "headRefOid": "2b21976f1ba5637d9eb2c4e7d003c0fba3dd6d78",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
+    }
+  ]
 }
