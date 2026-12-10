@@ -24,7 +24,7 @@ please see http://xml.resource.org/authoring/README.html. -->
   <!-- xml2rfc v2v3 conversion 3.15.3 -->
   <front>
     <title abbrev="VRRP BFD">
-Fast failure detection in VRRP with Point to Point BFD
+Fast failure detection in VRRP with Point-to-Point BFD
 </title>
     <seriesInfo name="Internet-Draft" value="draft-ietf-rtgwg-vrrp-bfd-p2p-latest"/>
     <author initials="N" surname="Gupta" fullname="Nitish Gupta">
@@ -38,7 +38,7 @@ Fast failure detection in VRRP with Point to Point BFD
         </postal>
         <phone>+1 408 753 4000</phone>
         <email>nitgupta@paloaltonetworks.com</email>
-        <uri>paloaltonetworks.com/</uri>
+        <uri>https://www.paloaltonetworks.com/</uri>
       </address>
     </author>
     <author initials="A" surname="Dogra" fullname="Aditya Dogra">
@@ -73,7 +73,10 @@ Fast failure detection in VRRP with Point to Point BFD
     <keyword>Peer learning</keyword>
     <abstract>
       <t>
-This document describes how Point to Point Bidirectional Forwarding Detection (BFD) can be used to support sub-second detection of a Active Router failure in the Virtual Router Redundancy Protocol (VRRP).
+This document describes how Point-to-Point Bidirectional Forwarding Detection (BFD) can support sub-second detection of an Active Router failure in the Virtual Router Redundancy Protocol (VRRP).
+It defines a VRRPv3 Backup Advertisement packet type, peer-selection rules, and the
+conditions under which a BFD failure can accelerate VRRP failover.  This
+document updates RFC 9568.
 </t>
     </abstract>
   </front>
@@ -81,13 +84,13 @@ This document describes how Point to Point Bidirectional Forwarding Detection (B
     <section>
       <name>Introduction</name>
       <t>
-The Virtual Router Redundancy Protocol (VRRP) provides redundant Virtual gateways in the Local Area Network (LAN), which is typically the first point of failure for end-hosts sending traffic out of the LAN. Fast failure detection of VRRP Active is critical in supporting high availability of services and improved Quality of Experience to users.
+The Virtual Router Redundancy Protocol (VRRP) provides redundant virtual gateways on a Local Area Network (LAN). Such a gateway is typically the first potential point of failure for end hosts sending traffic beyond the LAN. Fast failure detection of the VRRP Active Router is critical for supporting high service availability and improving the quality of experience for users.
 
-In VRRP <xref target="RFC9568"/> specification, Backup routers depend on VRRP packets generated at a regular interval by the Active router, to detect the health of the VRRP Active. Faster failure detection can be achieved within VRRP protocol by reducing the Advertisement and Active Down Interval. However, sub second Advert timers, can put extra load on CPU and the network bandwidth which may not be desirable.
+In the VRRP specification <xref target="RFC9568"/>, Backup Routers depend on VRRP packets sent at regular intervals by the Active Router to determine the health of the Active Router. Faster failure detection within VRRP can be achieved by reducing the Advertisement_Interval and Active_Down_Interval. However, sub-second Advertisement timers can place additional load on the CPU and consume network bandwidth, which may be undesirable.
 </t>
-      <t>Since the VRRP protocol depends on the availability of Layer 3 IPv4 or IPv6 connectivity between redundant peers, the VRRP protocol can interact with the Layer 3 variant of BFD as described in <xref target="RFC5881"/> to achieve a much faster failure detection of the VRRP Active on the LAN. BFD, as specified by the <xref target="RFC5880"/> can provide a much faster failure detection in the range of 150ms, if implemented in the part of a Network device which scales better than VRRP when sub second Advert timers are used.
+      <t>Because VRRP depends on the availability of Layer 3 IPv4 or IPv6 connectivity between redundant peers, it can interact with the Layer 3 variant of BFD described in <xref target="RFC5881"/> to detect a failure of the VRRP Active Router on the LAN much faster. BFD, as specified in <xref target="RFC5880"/>, can provide detection times around 150 ms when implemented in a part of a network device that scales more effectively than the VRRP process with sub-second Advertisement timers.
 </t>
-      <t>Terminology of this draft has been updated conform to inclusive language guidelines for VRRP Inclusive Terminologies <xref target="RFC9568"/>. The IETF has designated National Institute of Standards and Technology (NIST) "Guidance for NIST Staff on Using Inclusive Language in Documentary Standards" <xref target="NISTIR8366"/> for its inclusive language guidelines.
+      <t>The terminology in this document has been updated to conform to the inclusive-language guidelines for VRRP terminology in <xref target="RFC9568"/>. The IETF has designated the National Institute of Standards and Technology (NIST) document "Guidance for NIST Staff on Using Inclusive Language in Documentary Standards" <xref target="NISTIR8366"/> as guidance for the use of inclusive language.
 </t>
       <section>
         <name>Terminology</name>
@@ -96,8 +99,8 @@ In VRRP <xref target="RFC9568"/> specification, Backup routers depend on VRRP pa
         specification:</t>
         <dl>
           <dt>Backup Advertisement</dt>
-          <dd>A VRRP packet with Type 2, sent by a Backup Router to advertise
-          its presence and priority.</dd>
+          <dd>A VRRP packet sent by a Backup Router to advertise its presence
+          and priority.  It uses packet Type 2.</dd>
           <dt>Peer Table</dt>
           <dd>Per-Virtual-Router state learned from Advertisements and Backup
           Advertisements and used to identify VRRP peers.</dd>
@@ -106,54 +109,76 @@ In VRRP <xref target="RFC9568"/> specification, Backup routers depend on VRRP pa
           primary IPvX address as specified in this document.</dd>
           <dt>Critical BFD Binding</dt>
           <dd>The association of a Virtual Router instance with the Critical
-          Path BFD Session between the Active Router and the Critical
+          BFD Session between the Active Router and the Critical
           Backup.</dd>
-          <dt>Eligible BFD Failure</dt>
-          <dd>An Up-to-Down transition of the Critical Path BFD Session
-          currently associated with the Virtual Router, observed by the
-          currently selected Critical Backup.</dd>
         </dl>
       </section>
     </section>
     <section anchor="reqlang">
       <name>Requirements Language</name>
       <t>
-In this document, several words are used to signify the requirements of the specification. The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in RFC 2119.
-<xref target="RFC2119"/>
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+"SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
+"OPTIONAL" in this document are to be interpreted as described in BCP 14
+<xref target="RFC2119"/> <xref target="RFC8174"/> when, and only when, they
+appear in all capitals, as shown here.
       </t>
     </section>
     <section>
-      <name>Applicability of Point to Point BFD</name>
-      <t>BFD for IPv4 or IPv6 (Single Hop) <xref target="RFC5881"/> requires that in order for a BFD session to be formed both peers participating in a BFD session need to know its peer IPv4 or IPV6 address. This poses a unique problem with the definition of the VRRP protocol, that makes the use of BFD for IPv4 or IPv6 <xref target="RFC5881"/> more challenging. In VRRP it is only the Active router that sends Advert packets. This means that a Active router is not aware of any Backup routers, and Backup routers are only aware of the Active router. This also means that a Backup router is not aware of any other Backup routers in the Network.
+      <name>Applicability of Point-to-Point BFD</name>
+      <t>BFD for IPv4 or IPv6 (Single Hop) <xref target="RFC5881"/> requires both peers participating in a BFD session to know the other peer's IPv4 or IPv6 address before the session can be established. This requirement presents a challenge under the definition of VRRP and makes the use of BFD for IPv4 or IPv6 <xref target="RFC5881"/> more difficult. In VRRP, only the Active Router sends Advertisement packets. Consequently, an Active Router is unaware of the Backup Routers, each Backup Router is aware only of the Active Router, and Backup Routers are unaware of one another.
 </t>
-      <t>Since BFD for IPv4 or IPv6 <xref target="RFC5881"/> requires that a session be formed by both peers using a full destination and source address, there needs to be some external means to provide this information to BFD on behalf of VRRP. Once the peer information is made available, the Critical Path BFD Session for a given Virtual Router is formed only between the current VRRP Active router and the selected Critical Backup. Only the selected Critical Backup interprets an Up-to-Down transition of this session as an Active Down event.</t>
-      <t>NOTE: At all times, the normal fail-over mechanism defined in the VRRP  <xref target="RFC9568"/> will be unaffected, and the BFD fail-over mechanism will always resort to normal VRRP fail-over.
+      <t>Because BFD for IPv4 or IPv6 <xref target="RFC5881"/> requires both peers to form a session using source and destination addresses, an external mechanism is needed to provide this information to BFD on behalf of VRRP. Once the peer information is available, the Critical BFD Session for a given Virtual Router is formed only between the current VRRP Active Router and the selected Critical Backup. Only the selected Critical Backup uses an Up-to-Down transition of this session to shorten Active_Down_Timer to Skew_Time.</t>
+      <t>NOTE: The normal failover mechanism defined for VRRP in <xref target="RFC9568"/> remains unaffected at all times, and the BFD-assisted failover mechanism always falls back to normal VRRP failover.
 </t>
-      <t>This draft defines the mechanism used by the VRRP protocol to build a peer table that will help in forming of BFD session and the detection of Critical Path BFD session. If the Critical Path BFD Session transitions from Up to Down, only the selected Critical Backup treats it as an Active Down event. Other Backup routers continue using the normal Active_Down_Timer. This requires an extension to the VRRP protocol.
+      <t>This document defines a mechanism that VRRP uses to build a peer table that helps form the BFD session and identify the Critical BFD Session. If the Critical BFD Session transitions from Up to Down, only the selected Critical Backup can shorten Active_Down_Timer to Skew_Time. Other Backup Routers continue using the normal Active_Down_Timer. This mechanism requires an extension to VRRP.
 </t>
       <t>
-This can be achieved by defining a new type in the VRRP Advert packet, and allowing VRRP peers to build a peer table in any of the operational state, Active or Backup.
+This can be achieved by defining a new packet type in the VRRP Advertisement and allowing VRRP peers to build a peer table while in either operational state, Active or Backup.
 </t>
       <section>
         <name>Extension to VRRP protocol</name>
         <t>
-In this mode of operation VRRP peers learn the adjacent routers. In order to build the peer table, all Backup Routers periodically send VRRP Advert packets with the type field set to BACKUP ADVERTISEMENT as defined in <xref target="format"/> of this document. The VRRP Active router will still continue to send packets with the Advert type as ADVERTISEMENT as defined in the VRRP protocol. For a given Virtual Router, a Critical BFD Session is formed only between the current Active Router and the selected Critical Backup. This is to maintain inter-operability with peers complying to VRRP protocol.</t>
+In this mode of operation, VRRP peers learn the adjacent routers. To build the peer table, all Backup Routers periodically send VRRP packets with the Type field set to BACKUP ADVERTISEMENT, as defined in <xref target="format"/>. The VRRP Active Router continues to send packets with the Type field set to ADVERTISEMENT, as defined by VRRP. For a given Virtual Router, a Critical BFD Session is formed only between the current Active Router and the selected Critical Backup. This restriction maintains interoperability with peers that comply with VRRP.</t>
         <t>
-Additionally, Advert packets sent from Backup Peers must not use the Virtual router MAC address as the source address. Instead it must use the Interface MAC address as the source address from which the packet is sent from. This is because the source MAC override feature is used by the Active to send Advert packets from the Virtual Router MAC address, which is used to keep the bridging cache on LAN switches and bridging devices refreshed with the destination port for the Virtual Router MAC.</t>
+Additionally, a Backup Router sending a BACKUP ADVERTISEMENT MUST use the
+MAC address of the sending interface as the source MAC address.  It MUST NOT
+use the Virtual Router MAC address.  Type 1 ADVERTISEMENT packets continue to
+use the Virtual Router MAC address as specified in <xref target="RFC9568"/>.
+This distinction prevents a Backup Router from moving the Virtual Router MAC
+address in a learning bridge.</t>
       </section>
-      <section>
+      <section anchor="peer-table">
         <name>VRRP Peer Table</name>
         <t>
 VRRP peers form the peer table by learning the source address of the enclosing IPv4 or IPv6 packet carrying an ADVERTISEMENT or BACKUP ADVERTISEMENT. The peer-table entry and BFD endpoint use the primary IPv4 source address for IPv4 or the interface link-local source address for IPv6. The protected IPvX addresses carried in the VRRP packet are not used as BFD endpoints.
 </t>
         <t>
-A peer entry should be removed from the peer table if Advert is not
-received from a peer for a period of (3 * the Advert interval).
+    A peer-table entry records the peer source address, VRRP role, priority,
+    received advertisement interval, and expiry timer.  Reception of an
+    accepted Type 1 packet with nonzero priority marks the sender as the current Active peer and
+    cancels that sender's Backup peer expiry timer.  Reception of an accepted BACKUP
+ADVERTISEMENT marks the sender as a Backup peer unless that endpoint is the
+current Active_Peer.  A BACKUP ADVERTISEMENT from Active_Peer MUST NOT change its role,
+start a Backup peer timer, or make it a Critical Backup candidate.  The local router MUST NOT insert
+itself in the peer table or use itself as a BFD endpoint.  When the local
+router is in Backup state, however, its own priority and primary IPvX source
+address participate in the Critical Backup ranking so that it can determine
+whether it is the selected Backup.
 </t>
+        <t>Each Backup peer has an independent expiry timer.  On receipt of
+        an accepted BACKUP ADVERTISEMENT with a nonzero priority, the receiver MUST
+        save that packet's Backup_Adver_Interval and reset that
+        peer's timer to three times the saved value.  When the timer expires,
+        the receiver MUST remove only that peer and recalculate the Critical
+        Backup.  Type 1 Active-peer liveness continues to use
+        Active_Down_Timer and Skew_Time as specified in
+        <xref target="RFC9568"/>; a Backup-peer expiry MUST NOT change
+        Active_Down_Timer.</t>
       </section>
       <section anchor="format">
         <name>VRRP BACKUP ADVERTISEMENT Packet Type</name>
-        <t keepWithNext="true">The following figure shows the VRRP packet as defined in VRRP <xref target="RFC9568"/> RFC.</t>
+        <t keepWithNext="true">The following figure shows the VRRP packet format defined in <xref target="RFC9568"/>.</t>
         <artwork><![CDATA[
 
   0                   1                   2                   3
@@ -179,7 +204,13 @@ received from a peer for a period of (3 * the Advert interval).
  |                                                               |
  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ]]></artwork>
-        <t keepWithNext="true">The type field specifies the type of this VRRP packet. The type field can have two values. Type 1 (ADVERTISEMENT) is used by the VRRP Active Router. Type 2 (BACKUP ADVERTISEMENT) is used by the VRRP Backup router. This is to distinguish the packets sent by the VRRP backup Router. VRRP Backup fills Backup_Advertisement_Interval in the Max Advert Int of BACKUP ADVERTISEMENT packet. Rest of the fields in Advert packet remain the same.</t>
+        <t keepWithNext="true">The Type field identifies the type of VRRP
+        packet.  Type 1 (ADVERTISEMENT) is sent by the VRRP Active Router.
+        Type 2 (BACKUP ADVERTISEMENT) is sent by a VRRP Backup Router.  A
+        Backup Router places its Backup_Advertisement_Interval in the Max
+        Advert Int field.  The interval is in centiseconds and MUST be in the
+        range 1 through 4095.  All other fields retain the format defined by
+        <xref target="RFC9568"/>.</t>
         <artwork><![CDATA[
    1 ADVERTISEMENT
    2 BACKUP ADVERTISEMENT
@@ -196,6 +227,29 @@ received from a peer for a period of (3 * the Advert interval).
         from the source address of the enclosing IPv4 or IPv6 packet: the
         primary IPv4 address for IPv4 or the interface link-local address for
         IPv6.</t>
+        <t>A BACKUP ADVERTISEMENT sender uses Priority 1 through 255 while it
+        is in the Backup state.  Priority 0 withdraws only the sender
+        from the Backup peer table.  On receipt of an otherwise valid BACKUP
+        ADVERTISEMENT with Priority 0, the receiver MUST remove the sender's entry,
+        cancel that entry's Backup_Down_Timer, and recalculate the Critical
+        Backup.  It MUST NOT change Active_Down_Timer as a result.</t>
+        <t>A receiver MUST exclude Active_Peer from BACKUP ADVERTISEMENT
+        processing and Critical Backup selection.  A delayed BACKUP ADVERTISEMENT from that
+        endpoint cannot change its Active role.  Only an accepted Type 1 from
+        a different endpoint can replace Active_Peer.</t>
+        <t>A receiver applies the checks in Section 7.1 of
+        <xref target="RFC9568"/> with the following changes.  The
+        packet-type check accepts Type 1 and Type 2.  Both packet types MUST
+        have a nonzero IPvX Addr Count and a nonzero Max Advert Int.  For
+        IPv6, the first advertised address MUST be link-local.  A receiver
+        MUST NOT reject a valid Type 1 or Type 2 packet solely because the
+        local router is the IPvX address owner.  For a BACKUP ADVERTISEMENT,
+        the receiver MUST NOT report that condition as an address-owner
+        conflict.
+        A BACKUP ADVERTISEMENT interval is the sender's independent Backup interval, so a
+        difference from the locally configured Advertisement_Interval is not
+        an interval-mismatch error.  All other validity, checksum, TTL or Hop
+        Limit, VRID, address-family, and length checks apply unchanged.</t>
       </section>
       <section anchor="Sample_configuration">
         <name>Sample configuration</name>
@@ -224,7 +278,7 @@ Legend:
                              the Virtual Router
 
 ]]></artwork>
-        <t>In the above configuration there are three routers on the LAN protecting an IPv4 or IPv6 address associated to a Virtual Router ID 1. Rtr1 is the Active router since it has the highest priority compared to Rtr2 and Rtr3. Now if peer learning extension is enabled on all the peers. Rtr1 will send the Advert packet with type field set to 1. While Rtr2 and Rtr3 will send the Advert packet with type field set to 2. In the above configuration the peer table built at each router is shown below:</t>
+        <t>In this configuration, three routers on the LAN protect an IPv4 or IPv6 address associated with Virtual Router ID 1. Rtr1 is the Active Router because it has a higher priority than Rtr2 and Rtr3. When the peer-learning extension is enabled on all peers, Rtr1 sends an Advertisement packet with the Type field set to 1, while Rtr2 and Rtr3 send BACKUP ADVERTISEMENT packets with the Type field set to 2. The peer tables built at each router are shown below:</t>
         <t keepWithNext="true">Rtr1 Peer table</t>
         <artwork><![CDATA[
 +------------------------------------+
@@ -257,98 +311,123 @@ Legend:
 ]]></artwork>
         <t>Once the peer tables are formed, Rtr2 is selected as the
         highest-ranked Backup.  The Critical BFD Session is formed only
-        between Rtr1 and Rtr2.  Rtr3 remains in Backup state and continues to
-        use the normal Active_Down_Timer.</t>
+        between Rtr1 and Rtr2 after their peer tables select the same pair.
+        Rtr3 remains in Backup state and continues to use the normal
+        Active_Down_Timer.</t>
       </section>
-      <section>
-        <name>Critical BFD session</name>
-        <t>All Backup Routers periodically send Type 2 BACKUP ADVERTISEMENT
-        packets so that the participating routers can build the peer table and
-        pre-determine the highest-ranked Backup.  The Critical Backup is the
-        Backup Router with the highest VRRP priority.  If two or more Backup
-        Routers have equal priority, the one with the highest primary IPvX
-        source address is selected.</t>
-        <t>For a given Virtual Router, the Critical BFD Session is formed only
-        between the current Active Router and the selected Critical Backup.
-        Only the selected Critical Backup acts upon an Up-to-Down transition
-        of the Critical BFD Session.  It immediately transitions to Active and
-        sends a Type 1 ADVERTISEMENT.</t>
-        <t>Other Backup Routers MUST NOT act upon that BFD failure.  They
-        remain in Backup state and continue using the normal
-        Active_Down_Timer, including the Skew_Time procedures defined by
-        <xref target="RFC9568"/>.  They will normally receive the new Active
-        Router's immediate Type 1 ADVERTISEMENT before their timers expire.</t>
-        <t>A Backup Router MUST map an Up-to-Down transition of the Critical
-        BFD Session to an Active-Down event only when the local router is the
-        currently selected Critical Backup for that Virtual Router.  A Backup
-        Router that is not the Critical Backup MUST NOT change its VRRP state
-        as a result of that BFD session-state transition.</t>
+      <section anchor="critical-bfd">
+        <name>Critical BFD Session</name>
+        <t>Each Backup Router sends BACKUP ADVERTISEMENT packets so that all
+        participating routers can learn the Backup Routers and rank them.
+        The Backup Router with the highest VRRP priority is the Critical
+        Backup.  If multiple Backup Routers have the same priority, the router
+        with the highest primary IPvX source address, based on an unsigned
+        integer comparison in network byte order, is selected.  The Active
+        Router ranks the live Backup peer-table entries.  Each Backup Router
+        ranks the same entries and itself.</t>
+        <t>For each Virtual Router, the Critical BFD Session is the BFD session
+        between the current Active Router and the Critical Backup.</t>
+        <t>When the Critical BFD Session transitions from Up to Down, a Backup
+        Router can shorten Active_Down_Timer only when it is the current
+        Critical Backup and the session is associated with the current
+        Active_Peer.  If the timer's remaining time is greater than Skew_Time,
+        the router MUST set it to Skew_Time.  Otherwise, the router MUST leave
+        it unchanged.  Other Backup Routers MUST NOT change Active_Down_Timer
+        as a result of the BFD event.  The Active Router MUST NOT use the BFD
+        event to change VRRP state.</t>
+        <t>A local transition to AdminDown or an Up-to-Down transition caused
+        by remote AdminDown MUST NOT change Active_Down_Timer or cause a VRRP
+        state transition.  A router MUST ignore a BFD event associated with a
+        previous Active Router or a previous Critical Backup.</t>
+        <t>In the state machine, bootstrapping a Critical BFD Session attaches
+        the Virtual Router instance as a BFD client.  Tearing down a Critical
+        BFD Session first makes that binding ineligible for VRRP state changes
+        and then detaches the client.  It MUST NOT destroy a BFD session that
+        another client still uses.  When the last client detaches, the system
+        MUST either retain the session or send AdminDown for at least one
+        Detection Time before it removes the session.  It MUST NOT silently
+        stop transmitting BFD Control packets.</t>
+        <t>Native Active_Down_Timer processing continues while BFD is in use.
+        A BFD state change MUST NOT remove a peer-table entry.  BACKUP
+        ADVERTISEMENT withdrawal or expiry controls peer removal.</t>
       </section>
       <section>
         <name>Protocol State Machine</name>
         <section>
           <name>Parameters Per Virtual Router</name>
           <t>
-Following parameters are added to the VRRP protocol to support this mode of operation.
+The following parameters are added to VRRP to support this mode of operation.
 
 </t>
           <artwork><![CDATA[
 
 Backup_Advertisement_Interval  Time interval between
                                BACKUP ADVERTISEMENTS
-                               (centiseconds). Default is 100
+                               (centiseconds). Configurable in the
+                               range 1-4095. The default is 100
                                centiseconds (1 second).
 
 Backup_Adver_Interval          Advertisement interval contained in
                                BACKUP ADVERTISEMENTS received from
                                the Backup (centiseconds). This
-                               value is saved by virtual routers
-                               used, to compute Backup_Down_Interval.
+                               value is saved separately for each
+                               learned Backup peer
+                               and used to compute Backup_Down_Interval.
 
-Backup_Down_Interval           Time interval for VRRP instance
-                               to declare Backup down
-                               (centiseconds). Calculated as
+Backup_Down_Interval           Time interval for a VRRP instance
+                               to declare a Backup Router down
+                               (centiseconds). It is calculated as
                                (3 * Backup_Adver_Interval) for
                                each VRRP Backup.
 
-Critical_Backup                Procedure outlined in section 3.4
-                               of this document is used to
-                               determine the Critical_Backup at
-                               each VRRP Instance.
+Active_Peer                    Source address of the sender of the
+                               currently accepted Type 1
+                               ADVERTISEMENT.
 
-Critical_BFD_Session           The Critical BFD Session is
-                               the session between
-                               the VRRP Active and Critical_Backup.
+Critical_Backup                The procedure in the Critical BFD
+                               Session section is used to
+                               determine the Critical_Backup at
+                               each VRRP instance.
+
+Critical_BFD_Session           The session between
+                               the VRRP Active and the
+                               Critical_Backup.
 
 ]]></artwork>
         </section>
         <section>
           <name>Timers</name>
           <t>
-Following timers are added to the VRRP protocol to support this mode of operation.
+The following timers are added to VRRP to support this mode of operation.
 </t>
           <artwork><![CDATA[
-Backup_Down_Timer          Timer that fires when BACKUP ADVERTISEMENT
-                           has not been heard from a backup peer for
-                           Backup_Down_Interval.
+Backup_Down_Timer          A timer that fires when a BACKUP
+                           ADVERTISEMENT has not been heard from a
+                           specific Backup peer for that peer's
+                           Backup_Down_Interval. There is one timer
+                           per learned Backup peer.
 
-Backup_Adver_Timer         Timer that fires to trigger sending of
-                           BACKUP ADVERTISEMENT based on
+Backup_Adver_Timer         A timer that triggers the sending of a
+                           BACKUP ADVERTISEMENT according to the
                            Backup_Advertisement_Interval.
+
 ]]></artwork>
         </section>
         <section>
-          <name>VRRP State Machine with Point to Point BFD</name>
+          <name>VRRP State Machine with Point-to-Point BFD</name>
           <t>
-Following State Machine replaces the state Machine outlined in section 6.4 of the VRRP protocol <xref target="RFC9568"/> to support this mode of operation.
-Please refer to the section 6.4 of <xref target="RFC9568"/> for State description.
+The following state machine replaces the state machine specified in Section 6.4 of <xref target="RFC9568"/> to support this mode of operation.
+See Section 6.4 of <xref target="RFC9568"/> for state descriptions.
 </t>
           <section>
             <name>Initialize</name>
-            <t>Following state machine replaces the state machine outlined in section 6.4.1 of <xref target="RFC9568"/>
+            <t>The following state machine replaces the state machine specified in Section 6.4.1 of <xref target="RFC9568"/>.
             </t>
             <artwork><![CDATA[
 (100) If a Startup event is received, then:
+
+   (102) - Set Active_Peer, Critical_Backup, and
+           Critical_BFD_Session to None.
 
    (105) - If the Priority = 255 (i.e., the router owns the IPvX
    address associated with the virtual router), then:
@@ -357,9 +436,10 @@ Please refer to the section 6.4 of <xref target="RFC9568"/> for State descriptio
 
       (115) + If the protected IPvX address is an IPv4 address, then:
 
-         (120) * Broadcast a gratuitous ARP request containing the
-         virtual router MAC address for each IP address associated
-         with the virtual router.
+         (120) * For each IPv4 address associated with the virtual
+         router, broadcast a gratuitous ARP message containing the
+         virtual router IPv4 address and with the target link-layer
+         address set to the virtual router MAC address.
 
       (125) + else // IPv6
 
@@ -393,7 +473,7 @@ Please refer to the section 6.4 of <xref target="RFC9568"/> for State descriptio
           </section>
           <section>
             <name>Backup</name>
-            <t> Following state machine replaces the state machine outlined in section 6.4.2 of <xref target="RFC9568"/>
+            <t>The following state machine replaces the state machine specified in Section 6.4.2 of <xref target="RFC9568"/>.
             </t>
             <artwork><![CDATA[
 (300) While in this state, a VRRP router MUST do the following:
@@ -427,13 +507,15 @@ Please refer to the section 6.4 of <xref target="RFC9568"/> for State descriptio
 
       (360) + Cancel Backup_Down_Timers.
 
-      (365) + Remove Peer table.
+      (365) + Remove the peer table.
 
-      (370) + If Critical_BFD_Session Exists:
+      (367) + Set Active_Peer to None.
+
+      (370) + If Critical_BFD_Session exists:
 
          (375) * Tear down the Critical_BFD_Session.
 
-      (380) + endif // Critical_BFD_Session Exists?
+      (380) + endif // Critical_BFD_Session exists?
 
       (385) + Send a BACKUP ADVERTISEMENT with Priority = 0.
 
@@ -441,17 +523,28 @@ Please refer to the section 6.4 of <xref target="RFC9568"/> for State descriptio
 
    (395) -endif // shutdown recv
 
-   (400) - If the Active_Down_Timer fires or if
-           Critical_BFD_Session transitions from UP to DOWN while this
-           instance is the current Critical_Backup, then:
+   (397) - If Critical_BFD_Session transitions from Up to Down for a
+           reason other than remote AdminDown while this instance is the
+           current Critical_Backup and the session is bound to the
+           current Active_Peer, then:
+
+      (398) + If the remaining time on Active_Down_Timer is greater
+              than Skew_Time, set Active_Down_Timer to Skew_Time.
+
+   (399) -endif // eligible BFD event
+
+   (400) - If the Active_Down_Timer fires, then:
+
+      (402) + Cancel the Active_Down_Timer.
 
       (405) + Send an ADVERTISEMENT
 
       (415) + If the protected IPvX address is an IPv4 address, then:
 
-         (420) * Broadcast a gratuitous ARP request on that interface
-         containing the virtual router MAC address for each IPv4
-         address associated with the virtual router.
+         (420) * For each IPv4 address associated with the virtual
+         router, broadcast a gratuitous ARP message containing the
+         virtual router IPv4 address and with the target link-layer
+         address set to the virtual router MAC address.
 
       (425) + else // ipv6
 
@@ -470,24 +563,29 @@ Please refer to the section 6.4 of <xref target="RFC9568"/> for State descriptio
 
       (445) + Set the Adver_Timer to Advertisement_Interval.
 
+      (447) + Cancel the Backup_Adver_Timer.
+
       (450) + If the Critical_BFD_Session exists:
 
-         (455) @ Tear Critical_BFD_Session.
+         (455) @ Tear down Critical_BFD_Session.
 
        (460) + endif // Critical_BFD_Session exists
 
-      (465) + Calculate the Critical_Backup.
+      (462) + Remove Active_Peer from the peer table and set
+              Active_Peer to None.
+
+      (465) + Calculate the Critical_Backup as the Active Router.
 
       (470) + If the Critical_Backup exists:
 
-         (475) * BootStrap Critical_BFD_Session with the
+         (475) * Bootstrap Critical_BFD_Session with the
                  Critical_Backup.
 
       (480) + endif //Critical_Backup exists?
 
       (485) + Transition to the {Active} state.
 
-   (490) -endif // Active_Down_Timer or eligible BFD event
+   (490) -endif // Active_Down_Timer fired
 
    (485) - If an ADVERTISEMENT is received, then:
 
@@ -497,7 +595,7 @@ Please refer to the section 6.4 of <xref target="RFC9568"/> for State descriptio
 
          (500) * If the Critical_BFD_Session exists:
 
-            (505) * Tear Critical_BFD_Session with the Active.
+            (505) * Tear down Critical_BFD_Session with the Active.
 
          (510) * endIf // Critical_BFD_Session exists
 
@@ -507,20 +605,44 @@ Please refer to the section 6.4 of <xref target="RFC9568"/> for State descriptio
          ADVERTISEMENT is greater than or equal to the local
          Priority, then:
 
-            (525) @ Set Active_Adver_Interval to Adver Interval
+            (522) @ If Critical_BFD_Session exists and is not
+                    associated with the source address of the
+                    ADVERTISEMENT:
+
+               (523) @+ Tear down Critical_BFD_Session with the old
+                        Active.
+
+            (524) @ endif // Active changed and session exists
+
+            (525) @ If Active_Peer is set and differs from the source
+                    address of the ADVERTISEMENT:
+
+               (526) @+ Remove the old Active_Peer from the peer table.
+
+            (527) @ endif // Active_Peer changed
+
+            (528) @ Set Active_Peer to the source address of the
+                    ADVERTISEMENT.
+
+            (529) @ Mark Active_Peer as Active and cancel its
+                    Backup_Down_Timer.
+
+            (530) @ Set Active_Adver_Interval to Adver Interval
             contained in the ADVERTISEMENT.
 
-            (530) @ Recompute the Active_Down_Interval.
+            (532) @ Recompute the Skew_Time.
 
-            (535) @ Reset the Active_Down_Timer to
+            (534) @ Recompute the Active_Down_Interval.
+
+            (536) @ Reset the Active_Down_Timer to
             Active_Down_Interval.
 
             (540) @ Determine Critical_Backup.
 
-            (545) @ If Critical_BFD_Session does not exists and this
-            instance is the Critical_Backup:
+            (545) @ If Critical_BFD_Session does not exist and this
+            instance is the Critical_Backup and Active_Peer is set:
 
-               (550) @+ BootStrap Critical_BFD_Session with Active.
+               (550) @+ Bootstrap Critical_BFD_Session with the Active.
 
             (555) @ endif //Critical_BFD_Session exists check
 
@@ -541,7 +663,7 @@ Please refer to the section 6.4 of <xref target="RFC9568"/> for State descriptio
 
          (595) * Cancel Backup_Down_Timer.
 
-         (600) * Remove the Peer from Peer table.
+         (600) * Remove the peer from the peer table.
 
       (605) + else // priority non-zero
 
@@ -561,12 +683,12 @@ Please refer to the section 6.4 of <xref target="RFC9568"/> for State descriptio
       (640) + If Critical_BFD_Session exists and this
       instance is not the Critical_Backup:
 
-         (645) * Tear Down the Critical_BFD_Session.
+         (645) * Tear down the Critical_BFD_Session.
 
-      (650) + else If Critical_BFD_Session does not exists and this
-      instance is the Critical_Backup:
+      (650) + else if Critical_BFD_Session does not exist and this
+      instance is the Critical_Backup and Active_Peer is set:
 
-         (655) * BootStrap Critical_BFD_Session with Active.
+         (655) * Bootstrap Critical_BFD_Session with the Active.
 
       (660) + endif // Critical_Backup change
 
@@ -574,15 +696,19 @@ Please refer to the section 6.4 of <xref target="RFC9568"/> for State descriptio
 
    (670) - If Backup_Down_Timer fires, then:
 
-      (675) + Remove the Peer from Peer table.
+      (675) + Remove the peer from the peer table.
 
       (680) + If Critical_BFD_Session does not exist:
 
          (685) @ Recalculate Critical_Backup.
 
-         (690) @ If This instance is the Critical_Backup:
+         (690) @ If this instance is the Critical_Backup:
 
-            (695) +@ BootStrap Critical_BFD_Session with Active.
+            (692) +@ If Active_Peer is set:
+
+               (695) +@ Bootstrap Critical_BFD_Session with the Active.
+
+            (697) +@ endif // Active_Peer is set
 
          (700) @ endif // Critical_Backup change
 
@@ -597,7 +723,7 @@ Please refer to the section 6.4 of <xref target="RFC9568"/> for State descriptio
       (725) + Reset the Backup_Adver_Timer to
               Backup_Advertisement_Interval.
 
-   (730) -endif // Backup_Down_Timer fires?
+   (730) -endif // Backup_Adver_Timer fires
 
 (735) endwhile // Backup state
 
@@ -605,7 +731,7 @@ Please refer to the section 6.4 of <xref target="RFC9568"/> for State descriptio
           </section>
           <section>
             <name>Active</name>
-            <t>   Following state machine replaces the state machine outlined in section 6.4.3 of <xref target="RFC9568"/>
+            <t>The following state machine replaces the state machine specified in Section 6.4.3 of <xref target="RFC9568"/>.
             </t>
             <artwork><![CDATA[
 
@@ -622,8 +748,9 @@ Please refer to the section 6.4 of <xref target="RFC9568"/> for State descriptio
       address for the IPv6 address(es) associated with the virtual
       router.
 
-      (825) + MUST respond to ND Neighbor Solicitation message for
-      the IPv6 address(es) associated with the virtual router.
+      (825) + MUST respond to ND Neighbor Solicitation messages for the
+      IPv6 address(es) associated with the virtual router with ND
+      Neighbor Advertisement messages that have the Router Flag (R) set.
 
       (830) + MUST send ND Router Advertisements for the virtual
       router.
@@ -645,17 +772,19 @@ Please refer to the section 6.4 of <xref target="RFC9568"/> for State descriptio
 
       (860) + Cancel the Adver_Timer.
 
-      (865) + Send an ADVERTISEMENT with Priority = 0,
+      (865) + Send an ADVERTISEMENT with Priority = 0.
 
       (870) + Cancel Backup_Down_Timers.
 
-      (875) + Remove Peer table.
+      (875) + Remove the peer table.
 
-      (880) + If Critical_BFD_Session Exists:
+      (877) + Set Active_Peer to None.
+
+      (880) + If Critical_BFD_Session exists:
 
          (885) * Tear down Critical_BFD_Session
 
-      (890) + endif // If Critical_BFD_Session Exists
+      (890) + endif // If Critical_BFD_Session exists
 
       (895) + Transition to the {Initialize} state.
 
@@ -686,7 +815,8 @@ Please refer to the section 6.4 of <xref target="RFC9568"/> for State descriptio
 
          (960) -* If the Priority in the ADVERTISEMENT is equal to
          the local Priority and the primary IPvX Address of the
-         sender is greater than the local primary IPvX Address, then:
+         sender is greater than the local primary IPvX Address, based
+         on an unsigned integer comparison in network byte order, then:
 
             (965) -@ Cancel Adver_Timer
 
@@ -699,17 +829,26 @@ Please refer to the section 6.4 of <xref target="RFC9568"/> for State descriptio
 
             (985) @ Set Active_Down_Timer to Active_Down_Interval
 
-            (990) If Critical_BFD_Session Exists:
+            (987) @ Set Active_Peer to the source address of the
+                    ADVERTISEMENT.
 
-               (995) @+ Tear Critical_BFD_Session
+            (988) @ Mark Active_Peer as Active and cancel its
+                    Backup_Down_Timer.
 
-            (960) @ endif //Critical_BFD_Session Exists?
+            (989) @ Set Backup_Adver_Timer to
+                    Backup_Advertisement_Interval.
 
-            (965) @ Calculate Critical_Backup.
+            (990) If Critical_BFD_Session exists:
 
-            (970) @ If this instance is Critical_Backup:
+               (995) @+ Tear down Critical_BFD_Session
 
-               (975) @+ BootStrap Critical_BFD_Session with new
+            (960) @ endif //Critical_BFD_Session exists?
+
+            (965) @ Calculate Critical_Backup as a Backup Router.
+
+            (970) @ If this instance is the Critical_Backup:
+
+               (975) @+ Bootstrap Critical_BFD_Session with the new
                         Active.
 
             (980) @ endif // am i Critical_Backup?
@@ -719,6 +858,8 @@ Please refer to the section 6.4 of <xref target="RFC9568"/> for State descriptio
          (990) * else // new Active logic
 
             (995) @ Discard ADVERTISEMENT
+
+            (997) @ Send an ADVERTISEMENT immediately.
 
          (1000) *endif // new Active detected
 
@@ -731,11 +872,16 @@ Please refer to the section 6.4 of <xref target="RFC9568"/> for State descriptio
       (1020) + If the Priority in the BACKUP ADVERTISEMENT is
                zero, then:
 
-         (1025) * Remove the Peer from peer table.
+         (1025) * Cancel the peer's Backup_Down_Timer.
+
+         (1027) * Remove the peer from the peer table.
 
       (1030) + else: // priority non-zero
 
-         (1035) * Update the Peer info in peer table.
+         (1035) * Update the peer information in the peer table.
+
+         (1037) * Set Backup_Adver_Interval to the Adver Interval
+                  contained in the BACKUP ADVERTISEMENT.
 
          (1040) * Recompute the Backup_Down_Interval
 
@@ -746,34 +892,56 @@ Please refer to the section 6.4 of <xref target="RFC9568"/> for State descriptio
 
       (1055) + Calculate the Critical_Backup
 
-      (1060) + If Critical_BFD_Session doesnot exist:
+      (1060) + If Critical_BFD_Session exists and Critical_Backup
+               has changed:
 
-         (1065) * BootStrap Critical_BFD_Session
+         (1065) * Tear down Critical_BFD_Session with the old
+                  Critical_Backup.
 
-      (1070) + else if Critical_BFD_Session exist and
-               Critical_Backup changes:
+      (1070) + endif // Critical_Backup changed
 
-         (1075) + Tear Critical_BFD_Session with old Backup
+      (1075) + If Critical_BFD_Session does not exist and a
+               Critical_Backup exists:
 
-         (1080) + BootStrap Critical_BFD_Session with Critical_Backup
+         (1080) * Bootstrap Critical_BFD_Session with the
+                  Critical_Backup.
 
-      (1085) + endif //  Critical_BFD_Session check?
+      (1085) + endif // Critical_BFD_Session does not exist
 
    (1090) - endif // backup advert recv
 
-   (1095) - If Critical_BFD_Session transitions from UP to DOWN,
-   then:
-      (1100) + Cancel Backup_Down_Timer
+   (1095) - If a Backup_Down_Timer fires, then:
 
-      (1105) + Delete the Peer info from peer table
+      (1100) + If the expired peer is the Critical_Backup and
+               Critical_BFD_Session exists:
 
-      (1200) + Calculate the Critical_Backup
+         (1105) * Tear down Critical_BFD_Session.
 
-      (1205) + BootStrap Critical_BFD_Session with Critical_Backup
+      (1110) + endif // expired peer was Critical_Backup
 
-   (1210) - endif // BFD session transition
+      (1115) + Remove the expired peer from the peer table.
 
-(1215) endwhile // in Active
+      (1120) + Calculate the Critical_Backup.
+
+      (1125) + If Critical_BFD_Session does not exist and a
+               Critical_Backup exists:
+
+         (1130) * Bootstrap Critical_BFD_Session with the
+                  Critical_Backup.
+
+      (1135) + endif // Critical_BFD_Session does not exist
+
+   (1140) - endif // Backup_Down_Timer fired
+
+   (1145) - If Critical_BFD_Session transitions from Up to Down,
+            then:
+
+      (1150) + MUST NOT change VRRP state or remove the Critical_Backup
+               from the peer table.
+
+   (1155) - endif // BFD session transition
+
+(1160) endwhile // in Active
 
 ]]></artwork>
           </section>
@@ -783,15 +951,11 @@ Please refer to the section 6.4 of <xref target="RFC9568"/> for State descriptio
     <section>
       <name>Scalability Considerations</name>
       <t>
-To reduce the number of packets generated at a regular interval, Backup Advert packets may be sent at a reduced rate as compared to Advert packets sent by the VRRP Active.
+To reduce the number of packets sent periodically, BACKUP ADVERTISEMENT packets may be sent less frequently than ADVERTISEMENT packets sent by the VRRP Active Router.
 </t>
     </section>
-    <section>
+    <section anchor="mixed-deployment">
       <name>Operational Considerations</name>
-      <t>
-A VRRP peer that forms a member of this Virtual Router, but does not support this feature or extension
-must be configured with the lowest priority, and will only operate as the Router of last resort on failure of all other VRRP routers supporting this functionality.
-</t>
       <t>
 The mechanism defined by this document augments, rather than replaces, native VRRP failure detection. It is most useful when BFD provides a shorter and operationally reliable detection time than the VRRP Active_Down_Timer, and when the monitored BFD path shares the intended fate with the protected forwarding path.
 </t>
@@ -802,59 +966,80 @@ If BFD does not provide a detection-time advantage, enabling it adds session sta
 The Operational Issues in Section 8 of <xref target="RFC9568"/> and the Operational Considerations in Section 7 of <xref target="RFC5880"/> apply to this mechanism. The generic BFD application guidance in <xref target="RFC5882"/>, particularly its description of BFD as an advisory service to client protocols, also applies.
 </t>
       <t>
-This Draft does not preclude the possibility of the peer table being
-populated by means of manual configuration, instead of using the
-BACKUP ADVERTISEMENT as defined by the Draft.
+This document defines only peer entries learned from ADVERTISEMENT and
+BACKUP ADVERTISEMENT packets.  Manually configured peer entries, precedence between learned and
+configured entries, and their aging are outside the scope of this
+specification.
 </t>
     </section>
     <section>
       <name>Applicability to VRRPv2</name>
       <t>
-The workings of this Draft can be extended to VRRPv2 defined in RFC3768, with the introduction of BACKUP ADVERTISEMENT and Peer Table as outlined in the Draft.
+This specification is normative only for VRRPv3.  VRRPv2 protocol changes
+and IANA actions are outside its scope.
 </t>
     </section>
     <section>
       <name>IANA Considerations</name>
-      <t>This document requests IANA to create a new name space that is to be managed by IANA. The document defines a new VRRP Packet Type. The VRRP Packet Types are discussed below.</t>
-      <artwork><![CDATA[
-a) Type 1 (ADVERTISEMENT) defined in section 5.2.2 of [RFC9568]
-b) Type 2 (BACKUP ADVERTISEMENT) defined in section 3.3 of this
-document
-]]></artwork>
+      <t>This document requests that IANA create a new "Virtual Router
+      Redundancy Protocol (VRRP)" registry group.  In that group, IANA is
+      requested to create a "VRRP Packet Types" registry.  The registry
+      applies to the 4-bit Type field in VRRP version 3 and has the columns
+      Value, Name, and Reference.</t>
       <section>
-        <name>A New Name Space for VRRP Packet Types</name>
-        <t>This document defines in Section 3.3 a "BACKUP ADVERTISEMENT" VRRP Packet Type.
-   The new name space has to be created by the IANA and they will maintain this new name space.
-   The field for this namespace is 4-Bits, and IANA guidelines for assignments for this
-   field are as follows:
-</t>
+        <name>A New Namespace for VRRP Packet Types</name>
+        <t>IANA is requested to make the following initial assignments:</t>
         <artwork><![CDATA[
-    ADVERTISEMENT             1
-    BACKUP ADVERTISEMENT      2
-    Unassigned               3-15
+Value     Name                    Reference
+0         Unassigned              [this document]
+1         ADVERTISEMENT           [RFC9568]
+2         BACKUP ADVERTISEMENT    [this document]
 ]]></artwork>
-        <t>   Future allocations of values in this name space are to be assigned by
-   IANA using the "Specification Required" policy defined in
-   <xref target="IANA-CONS"/>
-        </t>
+        <t>All other values remain unassigned.</t>
+        <t>New values are assigned under the Specification Required policy
+        defined in <xref target="IANA-CONS"/>.  Designated Experts should
+        verify that a specification defines sender and receiver behavior,
+        allowed VRRP states, interaction with existing packet types,
+        backward-compatibility behavior, and security considerations.  A
+        request should not redefine an assigned value or make an unknown
+        packet unsafe to discard.</t>
       </section>
     </section>
     <section>
       <name>Implementation Status</name>
       <t>This section is to be removed before publishing as an RFC.</t>
-      <t>This section records the status of known implementations of the protocol defined by this specification at the time of posting of this Internet-Draft. The description of implementations in this section is intended to assist the IETF in its decision processes in progressing drafts to RFCs.</t>
-      <t>Please note that the listing of any individual implementation here does not imply endorsement by the IETF. Furthermore, no effort has been spent to verify the information presented here that was supplied by IETF contributors. This is not intended as, and must not be construed to be, a catalog of available implementations or their features. Readers are advised to note that other implementations may exist.</t>
-      <t>There is a prototype implementation of this draft that has been completed and verified.</t>
+      <t>This section records the status of known implementations of the protocol defined by this specification at the time this Internet-Draft was posted. The descriptions of implementations in this section are intended to assist the IETF in its decision-making process when progressing drafts to RFCs.</t>
+      <t>Please note that listing an individual implementation here does not imply endorsement by the IETF. Furthermore, no effort has been made to verify the information supplied by IETF contributors. This information is not intended as, and must not be construed as, a catalog of available implementations or their features. Readers are advised that other implementations may exist.</t>
+      <t>The authors previously reported a prototype of the earlier mechanism.
+      Public details about the implementation, tested functions,
+      interoperability, and code availability have not been provided.</t>
     </section>
     <section>
       <name>Security Considerations</name>
       <t>
 
-Security considerations discussed in  <xref target="RFC9568"/>,  <xref target="RFC5880"/>, apply to this document. There are no additional security considerations identified by this draft. </t>
+Security considerations discussed in <xref target="RFC9568"/>,
+<xref target="RFC5880"/>, and <xref target="RFC5882"/> apply to this
+document.  VRRP packets do not authenticate the sender.  Only a BFD
+authentication method that provides packet-integrity protection protects BFD
+control packets.  Use of BFD authentication MUST NOT cause a receiver to omit
+the single-hop TTL or Hop Limit check in <xref target="RFC5881"/>.
+BFD authentication does not authenticate BACKUP ADVERTISEMENT peer
+discovery or the advertised VRRP priority.  An on-link attacker can therefore
+inject or withdraw peer
+state, influence or forge Critical Backup selection, or cause binding
+churn.</t>
+      <t>Implementations MUST bound the combined peer-table and timer state per interface and
+      VRID, accept at most one current entry per source endpoint, and apply
+      control-plane limits to BACKUP ADVERTISEMENT processing, diagnostic logging, and BFD
+      binding changes.  On state exhaustion, an
+      implementation MUST disable BFD acceleration and use native VRRP
+      timers.  The TTL or Hop Limit of 255 limits packet acceptance to the
+      local link but does not protect against an attacker on that link.</t>
     </section>
     <section>
       <name>Acknowledgements</name>
-      <t>The authors gratefully acknowledge the contributions of Gerry Meyer, and Mouli Chandramouli, for their contributions to the draft. The authors will also like to thank Jeffrey Haas, Maik Pfeil, Chris Bowers, Vengada Prasad Govindan and Alexander Vainshtein for their comments and suggestions.</t>
+      <t>The authors gratefully acknowledge the contributions of Gerry Meyer and Mouli Chandramouli. The authors would also like to thank Jeffrey Haas, Maik Pfeil, Chris Bowers, Vengada Prasad Govindan, and Alexander Vainshtein for their comments and suggestions.</t>
       <t>The authors would also like to thank Michael P, Paul Wouters, Yingzhen Qu, Acee Lindem, and Zhaohui Zhang for their reviews, comments, and suggestions.</t>
     </section>
   </middle>
@@ -910,7 +1095,18 @@ Security considerations discussed in  <xref target="RFC9568"/>,  <xref target="R
               <t>The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in <xref target="RFC2119">RFC 2119</xref>.</t>
             </note>
           </front>
+          <seriesInfo name="BCP" value="14"/>
           <seriesInfo name="RFC" value="2119"/>
+        </reference>
+        <reference anchor="RFC8174" target="https://www.rfc-editor.org/info/rfc8174">
+          <front>
+            <title>Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words</title>
+            <author initials="B." surname="Leiba" fullname="Barry Leiba"/>
+            <date year="2017" month="May"/>
+          </front>
+          <seriesInfo name="BCP" value="14"/>
+          <seriesInfo name="RFC" value="8174"/>
+          <seriesInfo name="DOI" value="10.17487/RFC8174"/>
         </reference>
         <reference anchor="RFC5881">
           <front>
@@ -978,49 +1174,6 @@ Security considerations discussed in  <xref target="RFC9568"/>,  <xref target="R
           </front>
           <seriesInfo name="RFC" value="9568"/>
         </reference>
-        <reference anchor="IANA-CONS">
-          <front>
-            <title>Guidelines for Writing an IANA Considerations Section in RFCs</title>
-            <author initials="T." surname="Narten" fullname="Thomas Narten">
-              <organization>IBM Corporation</organization>
-            </author>
-            <author initials="H." surname="Alvestrand" fullname="Harald Tveit Alvestrand">
-              <organization>Maxware</organization>
-            </author>
-            <date year="1998"/>
-            <area>Network Working Group</area>
-            <workgroup>Internet Engineering Task Force</workgroup>
-            <abstract>
-              <t>Many protocols make use of identifiers consisting of constants and
-other well-known values. Even after a protocol has been defined and
-deployment has begun, new values may need to be assigned (e.g., for a
-new option type in DHCP, or a new encryption or authentication
-algorithm for IPSec). To insure that such quantities have consistent
-values and interpretations in different implementations, their
-assignment must be administered by a central authority. For IETF
-protocols, that role is provided by the Internet Assigned Numbers
-Authority (IANA).
-
-In order for the IANA to manage a given name space prudently, it
-needs guidelines describing the conditions under which new values can
-be assigned. If the IANA is expected to play a role in the management
-of a name space, the IANA must be given clear and concise
-instructions describing that role. This document discusses issues
-that should be considered in formulating a policy for assigning
-values to a name space and provides guidelines to document authors on
-the specific text that must be included in documents that place
-demands on the IANA.</t>
-            </abstract>
-            <note>
-              <name>Requirements Language</name>
-              <t>The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in <xref target="RFC2119">RFC 2119</xref>.</t>
-            </note>
-          </front>
-          <seriesInfo name="RFC" value="8126"/>
-        </reference>
-      </references>
-      <references>
-        <name>Informative References</name>
         <reference anchor="RFC5882" target="https://www.rfc-editor.org/info/rfc5882">
           <front>
             <title>Generic Application of Bidirectional Forwarding Detection (BFD)</title>
@@ -1029,12 +1182,28 @@ demands on the IANA.</t>
             <date year="2010" month="June"/>
           </front>
           <seriesInfo name="RFC" value="5882"/>
+          <seriesInfo name="DOI" value="10.17487/RFC5882"/>
         </reference>
+        <reference anchor="IANA-CONS">
+          <front>
+            <title>Guidelines for Writing an IANA Considerations Section in RFCs</title>
+            <author initials="M." surname="Cotton" fullname="Michelle Cotton"/>
+            <author initials="B." surname="Leiba" fullname="Barry Leiba"/>
+            <author initials="T." surname="Narten" fullname="Thomas Narten"/>
+            <date year="2017" month="June"/>
+          </front>
+          <seriesInfo name="BCP" value="26"/>
+          <seriesInfo name="RFC" value="8126"/>
+          <seriesInfo name="DOI" value="10.17487/RFC8126"/>
+        </reference>
+      </references>
+      <references>
+        <name>Informative References</name>
         <reference anchor="NISTIR8366" target="https://doi.org/10.6028/NIST.IR.8366">
           <front>
             <title>
 Guidance for NIST Staff on Using Inclusive Language in
-Documentary Standards,National Institute of Standards
+Documentary Standards, National Institute of Standards
 and Technology (NIST) Interagency or Internal Report
 8366</title>
             <author surname="NIST"/>
