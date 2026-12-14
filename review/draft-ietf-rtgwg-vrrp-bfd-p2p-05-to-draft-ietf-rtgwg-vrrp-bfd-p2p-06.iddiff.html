@@ -1,0 +1,4526 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Diff: draft-ietf-rtgwg-vrrp-bfd-p2p-05.txt - draft-ietf-rtgwg-vrrp-bfd-p2p-06.txt</title>
+    <style>
+      body {font-family: monospace}
+      table {
+        border-spacing: 0;
+      }
+      td {
+        padding: 0;
+        white-space: pre;
+        vertical-align: top;
+        font-size: 0.86em;
+      }
+      th {
+        padding: 0;
+        text-align: center;
+      }
+      .left { background-color: #EEE; }
+      .right { background-color: #FFF; }
+      .lblock { background-color: #BFB; }
+      .rblock { background-color: #FF8; }
+      .delete { background-color: #ACF; }
+      .insert { background-color: #8FF; }
+      .change { background-color: gray; }
+      .header { background-color: orange; }
+      .w-delete {
+        color: #F00;
+        text-decoration: line-through;
+      }
+      .w-insert {
+        color: #008000;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <table>
+      <tbody>
+        <tr>
+          <td>&nbsp;</td>
+          <th class="header" scope="col">draft-ietf-rtgwg-vrrp-bfd-p2p-05.txt</th>
+          <td>&nbsp;</td>
+          <th class="header" scope="col">draft-ietf-rtgwg-vrrp-bfd-p2p-06.txt</th>
+        </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">Network Working Group                                           N. Gupta
+</td>
+        <td>&nbsp;</td>
+        <td class="right">Network Working Group                                           N. Gupta
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">Internet-Draft                                  Palo Alto Networks, Inc.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">Internet-Draft                                  Palo Alto Networks, Inc.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">Updates: 9568 (if approved)                                     A. Dogra
+</td>
+        <td>&nbsp;</td>
+        <td class="right">Updates: 9568 (if approved)                                     A. Dogra
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">Intended status: Standards Track                     Cisco Systems, Inc.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">Intended status: Standards Track                     Cisco Systems, Inc.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">Expires: 1<span class="delete">2 F</span>e<span class="delete">bruary</span> 2027                                    C. Docherty
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">Expires: 1<span class="insert">6 Jun</span>e 2027                                    <span class="insert">    </span>C. Docherty
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">                                                                   Ciena
+</td>
+        <td>&nbsp;</td>
+        <td class="right">                                                                   Ciena
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">                                                             J. Tantsura
+</td>
+        <td>&nbsp;</td>
+        <td class="right">                                                             J. Tantsura
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">                                                                  Nvidia
+</td>
+        <td>&nbsp;</td>
+        <td class="right">                                                                  Nvidia
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">  </span>                                                        1<span class="delete">1 August</span> 2026
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">                                                        1<span class="insert">3 December</span> 2026
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">         Fast failure detection in VRRP with Point<span class="delete"> </span>to<span class="delete"> </span>Point BFD
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">         Fast failure detection in VRRP with Point<span class="insert">-</span>to<span class="insert">-</span>Point BFD
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">                    draft-ietf-rtgwg-vrrp-bfd-p2p-0<span class="delete">5</span>
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">                    draft-ietf-rtgwg-vrrp-bfd-p2p-0<span class="insert">6</span>
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">Abstract
+</td>
+        <td>&nbsp;</td>
+        <td class="right">Abstract
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   This document describes how Point<span class="delete"> </span>to<span class="delete"> </span>Point Bidirectional Forwarding
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   This document describes how Point<span class="insert">-</span>to<span class="insert">-</span>Point Bidirectional Forwarding
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   Detection (BFD) can<span class="delete"> be used to</span> support sub-second detection of a
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   Detection (BFD) can support sub-second detection of a<span class="insert">n Active Router</span>
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">  <span class="delete"> Active Router</span> failure in the Virtual Router Redundancy Protocol
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   failure in the Virtual Router Redundancy Protocol<span class="insert"> (VRRP).  This</span>
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   (VRRP).
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   document updates RFC 9568.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">Status of This Memo
+</td>
+        <td>&nbsp;</td>
+        <td class="right">Status of This Memo
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   This Internet-Draft is submitted in full conformance with the
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   This Internet-Draft is submitted in full conformance with the
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   provisions of BCP 78 and BCP 79.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   provisions of BCP 78 and BCP 79.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Internet-Drafts are working documents of the Internet Engineering
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Internet-Drafts are working documents of the Internet Engineering
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Task Force (IETF).  Note that other groups may also distribute
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Task Force (IETF).  Note that other groups may also distribute
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   working documents as Internet-Drafts.  The list of current Internet-
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   working documents as Internet-Drafts.  The list of current Internet-
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Drafts is at https://datatracker.ietf.org/drafts/current/.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Drafts is at https://datatracker.ietf.org/drafts/current/.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Internet-Drafts are draft documents valid for a maximum of six months
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Internet-Drafts are draft documents valid for a maximum of six months
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   and may be updated, replaced, or obsoleted by other documents at any
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   and may be updated, replaced, or obsoleted by other documents at any
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   time.  It is inappropriate to use Internet-Drafts as reference
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   time.  It is inappropriate to use Internet-Drafts as reference
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   material or to cite them other than as &quot;work in progress.&quot;
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   material or to cite them other than as &quot;work in progress.&quot;
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   This Internet-Draft will expire on 1<span class="delete">2 F</span>e<span class="delete">bruary</span> 2027.
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   This Internet-Draft will expire on 1<span class="insert">6 Jun</span>e 2027.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">Copyright Notice
+</td>
+        <td>&nbsp;</td>
+        <td class="right">Copyright Notice
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Copyright (c) 2026 IETF Trust and the persons identified as the
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Copyright (c) 2026 IETF Trust and the persons identified as the
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   document authors.  All rights reserved.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   document authors.  All rights reserved.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   This document is subject to BCP 78 and the IETF Trust&#x27;s Legal
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   This document is subject to BCP 78 and the IETF Trust&#x27;s Legal
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Provisions Relating to IETF Documents (https://trustee.ietf.org/
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Provisions Relating to IETF Documents (https://trustee.ietf.org/
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">&nbsp;</td>
+        <td>&nbsp;</td>
+        <td class="right">&nbsp;</td>
+      </tr>
+      <tr id="context-0">
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-0">
+           <small>Skipping</small>
+          </a>
+        </th>
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-0">
+           <small>Skipping</small>
+          </a>
+        </th>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   described in Section 4.e of the Trust Legal Provisions and are
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   described in Section 4.e of the Trust Legal Provisions and are
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   provided without warranty as described in the Revised BSD License.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   provided without warranty as described in the Revised BSD License.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">Table of Contents
+</td>
+        <td>&nbsp;</td>
+        <td class="right">Table of Contents
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   2
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   2
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">     1.1.  Terminology . . . . . . . . . . . . . . . . . . . . . . .   3
+</td>
+        <td>&nbsp;</td>
+        <td class="right">     1.1.  Terminology . . . . . . . . . . . . . . . . . . . . . . .   3
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   2.  Requirements Language . . . . . . . . . . . . . . . . . . . .   3
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   2.  Requirements Language . . . . . . . . . . . . . . . . . . . .   3
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   3.  Applicability of Point<span class="delete"> </span>to<span class="delete"> </span>Point BFD . . . . . . . . . . . . .   4
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   3.  Applicability of Point<span class="insert">-</span>to<span class="insert">-</span>Point BFD . . . . . . . . . . . . .   4
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">     3.1.  Extension to VRRP protocol  . . . . . . . . . . . . . . .   4
+</td>
+        <td>&nbsp;</td>
+        <td class="right">     3.1.  Extension to VRRP protocol  . . . . . . . . . . . . . . .   4
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">     3.2.  VRRP Peer Table . . . . . . . . . . . . . . . . . . . . .   5
+</td>
+        <td>&nbsp;</td>
+        <td class="right">     3.2.  VRRP Peer Table . . . . . . . . . . . . . . . . . . . . .   5
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">     3.3.  VRRP BACKUP ADVERTISEMENT <span class="delete">Packet </span>Type . . . . . . . . . .   5
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">     3.3.  VRRP BACKUP ADVERTISEMENT Type <span class="insert">Field  </span>. . . . . . . . . .   5
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">     3.4.  Sample configuration  . . . . . . . . . . . . . . . . . .   7
+</td>
+        <td>&nbsp;</td>
+        <td class="right">     3.4.  Sample configuration  . . . . . . . . . . . . . . . . . .   7
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">     3.5.  Critical BFD session  . . . . . . . . . . . . . . . . . .   8
+</td>
+        <td>&nbsp;</td>
+        <td class="right">     3.5.  Critical BFD session  . . . . . . . . . . . . . . . . . .   8
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">     3.6.  Protocol State Machine  . . . . . . . . . . . . . . . . .   9
+</td>
+        <td>&nbsp;</td>
+        <td class="right">     3.6.  Protocol State Machine  . . . . . . . . . . . . . . . . .   9
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">       3.6.1.  Parameters Per Virtual Router . . . . . . . . . . . .   9
+</td>
+        <td>&nbsp;</td>
+        <td class="right">       3.6.1.  Parameters Per Virtual Router . . . . . . . . . . . .   9
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">       3.6.2.  Timers  . . . . . . . . . . . . . . . . . . . . . . .  <span class="delete"> 9</span>
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">       3.6.2.  Timers  . . . . . . . . . . . . . . . . . . . . . . .  <span class="insert">10</span>
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">       3.6.3.  VRRP State Machine with Point to Point BFD  . . . . .  10
+</td>
+        <td>&nbsp;</td>
+        <td class="right">       3.6.3.  VRRP State Machine with Point to Point BFD  . . . . .  10
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">         3.6.3.1.  Initialize  . . . . . . . . . . . . . . . . . . .  10
+</td>
+        <td>&nbsp;</td>
+        <td class="right">         3.6.3.1.  Initialize  . . . . . . . . . . . . . . . . . . .  10
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">         3.6.3.2.  Backup  . . . . . . . . . . . . . . . . . . . . .  11
+</td>
+        <td>&nbsp;</td>
+        <td class="right">         3.6.3.2.  Backup  . . . . . . . . . . . . . . . . . . . . .  11
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">         3.6.3.3.  Active  . . . . . . . . . . . . . . . . . . . . .  16
+</td>
+        <td>&nbsp;</td>
+        <td class="right">         3.6.3.3.  Active  . . . . . . . . . . . . . . . . . . . . .  16
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   4.  Scalability Considerations  . . . . . . . . . . . . . . . . .  19
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   4.  Scalability Considerations  . . . . . . . . . . . . . . . . .  19
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   5.  Operational Considerations  . . . . . . . . . . . . . . . . .  19
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   5.  Operational Considerations  . . . . . . . . . . . . . . . . .  19
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   6.  Applicability to VRRPv2 . . . . . . . . . . . . . . . . . . .  20
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   6.  Applicability to VRRPv2 . . . . . . . . . . . . . . . . . . .  20
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   7.  IANA Considerations . . . . . . . . . . . . . . . . . . . . .  20
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   7.  IANA Considerations . . . . . . . . . . . . . . . . . . . . .  20
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">     7.1.  A New Name<span class="delete"> S</span>pace for VRRP Packet Types <span class="delete"> </span>. . . .<span class="delete"> . . . . .</span>  20
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">     7.1.  A New Name<span class="insert">s</span>pace for VRRP Packet Type<span class="insert"> Field Value</span>s . . . .  20
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   8.  Implementation Status . . . . . . . . . . . . . . . . . . . .  21
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   8.  Implementation Status . . . . . . . . . . . . . . . . . . . .  21
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   9.  Security Considerations . . . . . . . . . . . . . . . . . . .  21
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   9.  Security Considerations . . . . . . . . . . . . . . . . . . .  21
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   10. Acknowledgements  . . . . . . . . . . . . . . . . . . . . . .  21
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   10. Acknowledgements  . . . . . . . . . . . . . . . . . . . . . .  21
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   11. References  . . . . . . . . . . . . . . . . . . . . . . . . .  21
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   11. References  . . . . . . . . . . . . . . . . . . . . . . . . .  21
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">     11.1.  Normative References . . . . . . . . . . . . . . . . . .  2<span class="delete">2</span>
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">     11.1.  Normative References . . . . . . . . . . . . . . . . . .  2<span class="insert">1</span>
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">     11.2.  Informative References . . . . . . . . . . . . . . . . .  22
+</td>
+        <td>&nbsp;</td>
+        <td class="right">     11.2.  Informative References . . . . . . . . . . . . . . . . .  22
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Authors&#x27; Addresses  . . . . . . . . . . . . . . . . . . . . . . .  22
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Authors&#x27; Addresses  . . . . . . . . . . . . . . . . . . . . . . .  22
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">1.  Introduction
+</td>
+        <td>&nbsp;</td>
+        <td class="right">1.  Introduction
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   The Virtual Router Redundancy Protocol (VRRP) provides redundant
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   The Virtual Router Redundancy Protocol (VRRP) provides redundant
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   <span class="delete">V</span>irtual gateways <span class="delete">i</span>n <span class="delete">the</span> Local Area Network (LAN), which is typically
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   <span class="insert">v</span>irtual gateways <span class="insert">o</span>n <span class="insert">a</span> Local Area Network (LAN), which is typically
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   the first point of failure for end<span class="delete">-</span>hosts send<span class="delete">ing</span> traffic o<span class="delete">ut of</span> the
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   the first point of failure for end<span class="insert"> </span>hosts <span class="insert">that </span>send traffic <span class="insert">bey</span>o<span class="insert">nd</span> the
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   LAN.  Fast failure detection of VRRP Active is critical<span class="delete"> in supporting</span>
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   LAN.  Fast failure detection of<span class="insert"> the</span> VRRP Active <span class="insert">Router </span>is critical
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   high availability <span class="delete">of services </span>and improved <span class="delete">Q</span>uality of <span class="delete">E</span>xperience <span class="delete">t</span>o
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">  <span class="insert"> for</span> high<span class="insert"> service</span> availability and improved <span class="insert">q</span>uality of <span class="insert">e</span>xperience <span class="insert">f</span>o<span class="insert">r</span>
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   users.  In VRRP<span class="delete"> [RFC9568]</span> specification, Backup <span class="delete">r</span>outers depend on
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   users.  In<span class="insert"> the</span> VRRP specification<span class="insert"> [RFC9568]</span>, Backup <span class="insert">R</span>outers depend on
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   VRRP packets <span class="delete">g</span>en<span class="delete">er</span>at<span class="delete">ed at a</span> regular interval by the Active <span class="delete">r</span>outer<span class="delete">,</span> to
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   VRRP packets <span class="insert">s</span>en<span class="insert">t </span>at regular interval<span class="insert">s</span> by the Active <span class="insert">R</span>outer to
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   dete<span class="delete">ct</span> the health of the<span class="delete"> VRRP</span> Active.  Faster failure detection<span class="delete"> can</span>
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   dete<span class="insert">rmine</span> the health of the Active<span class="insert"> Router</span>.  Faster failure detection
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   be achieved within VRRP protocol by reducing the Advertisement and
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   within VRRP can be achieved by reducing the Advertisement_Interval
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   Active<span class="delete"> </span>Down<span class="delete"> </span>Interval.  However, sub<span class="delete"> </span>second Advert timers<span class="delete">, can put</span>
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">  <span class="insert"> and</span> Active<span class="insert">_</span>Down<span class="insert">_</span>Interval.  However, sub<span class="insert">-</span>second Advert<span class="insert">isement</span> timers
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   extra load on CPU and the network bandwidth which may not be
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   can place additional load on the CPU and consume network bandwidth,
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   desirable.
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   which may be undesirable.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   Since the VRRP protocol depends on the availability of Layer 3 IPv4
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Because VRRP depends on Layer 3 IPv4 or IPv6 connectivity between
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   or IPv6 connectivity between redundant peers, the VRRP protocol can
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   redundant peers, it can interact with the Layer 3 variant of BFD
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   interact with the Layer 3 variant of BFD as described in [RFC5881] to
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   described in [RFC5881] to detect a failure of the VRRP Active Router
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   achieve a much faster failure detection of the VRRP Active on the
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   on the LAN much faster.  BFD, as specified in [RFC5880], can provide
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   LAN.  BFD, as specified by the [RFC5880] can provide a much faster
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   detection times of approximately 150 ms when it is implemented in a
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   failure detection in the range of 150ms, if implemented in the part
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   of a <span class="delete">N</span>etwork device <span class="delete">w</span>h<span class="delete">ich</span> scales better than VRRP wh<span class="delete">en</span> sub<span class="delete"> </span>second
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">  <span class="insert"> part</span> of a <span class="insert">n</span>etwork device <span class="insert">t</span>h<span class="insert">at</span> scales better than VRRP w<span class="insert">it</span>h sub<span class="insert">-</span>second
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   Advert timers are used.
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Advertisement timers.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   Terminology of this draft has been updated conform to inclusive
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   The terminology in this document conforms to the inclusive-language
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   language guidelines for VRRP Inclusive Terminologies [RFC9568].  The
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   guidelines for VRRP terminology in [RFC9568].  The IETF has
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">  <span class="delete"> IETF has</span> designated National Institute of Standards and Technology
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   designated <span class="insert">the </span>National Institute of Standards and Technology<span class="insert"> (NIST)</span>
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   <span class="delete">(NIST)</span> &quot;Guidance for NIST Staff on Using Inclusive Language in
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   <span class="insert">document</span> &quot;Guidance for NIST Staff on Using Inclusive Language in
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   Documentary Standards&quot; [NISTIR8366] for <span class="delete">i</span>t<span class="delete">s incl</span>us<span class="delete">iv</span>e <span class="delete">language</span>
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   Documentary Standards&quot; [NISTIR8366] <span class="insert">as guidance </span>for t<span class="insert">he </span>use <span class="insert">of</span>
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   guidelines.
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   inclusive language.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">1.1.  Terminology
+</td>
+        <td>&nbsp;</td>
+        <td class="right">1.1.  Terminology
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   This document uses the terminology defined in Section 1.7 of
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   This document uses the terminology defined in Section 1.7 of
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   [RFC9568].  The following terms are introduced by this specification:
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   [RFC9568].  The following terms are introduced by this specification:
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Backup Advertisement  A VRRP packet with Type 2, sent by a Backup
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Backup Advertisement  A VRRP packet with Type 2, sent by a Backup
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">      Router to advertise its presence and priority.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">      Router to advertise its presence and priority.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">&nbsp;</td>
+        <td>&nbsp;</td>
+        <td class="right">&nbsp;</td>
+      </tr>
+      <tr id="context-1">
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-1">
+           <small>Skipping</small>
+          </a>
+        </th>
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-1">
+           <small>Skipping</small>
+          </a>
+        </th>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">      the Critical Backup.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">      the Critical Backup.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Eligible BFD Failure  An Up-to-Down transition of the Critical Path
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Eligible BFD Failure  An Up-to-Down transition of the Critical Path
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">      BFD Session currently associated with the Virtual Router, observed
+</td>
+        <td>&nbsp;</td>
+        <td class="right">      BFD Session currently associated with the Virtual Router, observed
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">      by the currently selected Critical Backup.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">      by the currently selected Critical Backup.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">2.  Requirements Language
+</td>
+        <td>&nbsp;</td>
+        <td class="right">2.  Requirements Language
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   In this document, several words are used to signify the requirements
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   The key words &quot;MUST&quot;, &quot;MUST NOT&quot;, &quot;REQUIRED&quot;, &quot;SHALL&quot;, &quot;SHALL NOT&quot;,
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   of the specification.  The key words &quot;MUST&quot;, &quot;MUST NOT&quot;, &quot;REQUIRED&quot;,
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   &quot;SHOULD&quot;, &quot;SHOULD NOT&quot;, &quot;RECOMMENDED&quot;, &quot;NOT RECOMMENDED&quot;, &quot;MAY&quot;, and
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   &quot;SHALL&quot;, &quot;SHALL NOT&quot;, &quot;SHOULD&quot;, &quot;SHOULD NOT&quot;, &quot;RECOMMENDED&quot;, &quot;MAY&quot;,
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">  <span class="delete"> and</span> &quot;OPTIONAL&quot; in this document are to be interpreted as described in
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   &quot;OPTIONAL&quot; in this document are to be interpreted as described in<span class="insert"> BCP</span>
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   RFC 2119.  [RFC2119]
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   14 [RFC2119] [RFC8174] when, and only when, they appear in all
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   capitals, as shown here.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">3.  Applicability of Point<span class="delete"> </span>to<span class="delete"> </span>Point BFD
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">3.  Applicability of Point<span class="insert">-</span>to<span class="insert">-</span>Point BFD
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   BFD for IPv4 or IPv6 (Single Hop) [RFC5881] requires th<span class="delete">at</span> in <span class="delete">order</span>
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   BFD for IPv4 or IPv6 (Single Hop) [RFC5881] requires <span class="insert">bo</span>th<span class="insert"> peers</span> in <span class="insert">a</span>
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   for a BFD session to be formed both peers participating in a BFD
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   BFD session to know the other peer&#x27;s IPv4 or IPv6 address.  This
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   session need to know its peer IPv4 or IPV6 address.  This poses a
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   requirement makes the use of BFD for IPv4 or IPv6 [RFC5881] more
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   unique problem with the definition of the VRRP protocol, that makes
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   difficult with VRRP.  In VRRP, only the Active Router sends
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   the use of BFD for IPv4 or IPv6 [RFC5881] more challenging.  In VRRP
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Advertisement packets.  Thus, an Active Router is not aware of the
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   it is only the Active router that sends Advert packets.  This means
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Backup Routers, each Backup Router is aware only of the Active
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   that a Active router is not aware of any Backup routers, and Backup
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Router, and Backup Routers are not aware of one another.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   routers are only aware of the Active router.  This also means that a
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   Backup router is not aware of any other Backup routers in the
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   Network.
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   Since BFD for IPv4 or IPv6 [RFC5881] requires that a session be
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Because BFD for IPv4 or IPv6 [RFC5881] requires both peers to form a
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   formed by both peers using a full destination and source address,
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   session with source and destination addresses, an external mechanism
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   there needs to be some external means to provide this information to
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   must provide this information to BFD on behalf of VRRP.  After the
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   BFD on behalf of VRRP.  Once the peer information is made available,
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   peer information is available, the Critical Path BFD Session for a
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   the Critical Path BFD Session for a given Virtual Router is formed
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   given Virtual Router is formed only between the current VRRP Active
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   only between the current VRRP Active router and the selected Critical
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Router and the selected Critical Backup.  Only the selected Critical
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   Backup.  Only the selected Critical Backup interprets an Up-to-Down
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Backup interprets an Up-to-Down transition of this session as an
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   transition of this session as an Active Down event.
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Active Down event.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   NOTE: At all times, the normal fail-over mechanism defined in the
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   NOTE: The normal failover mechanism defined for VRRP in [RFC9568]
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   VRRP [RFC9568] will be unaffected, and the BFD fail-over mechanism
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   remains unaffected, and the BFD failover mechanism always falls back
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   will always resort to normal VRRP fail-over.
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   to normal VRRP failover.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   This draft defines the mechanism used by the VRRP protocol to build a
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   This document defines the mechanism that VRRP uses to build a peer
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   peer table that will help in forming of BFD session and the detection
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   table.  The peer table helps to form a BFD session and identify the
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">  <span class="delete"> of</span> Critical Path BFD <span class="delete">s</span>ession.  If the Critical Path BFD Session
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   Critical Path BFD <span class="insert">S</span>ession.  If the Critical Path BFD Session
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   transitions from Up to Down, only the selected Critical Backup treats
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   transitions from Up to Down, only the selected Critical Backup treats
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   it as an Active Down event.  Other Backup <span class="delete">r</span>outers continue us<span class="delete">ing</span> the
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   it as an Active Down event.  Other Backup <span class="insert">R</span>outers continue <span class="insert">to </span>us<span class="insert">e</span> the
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   normal Active_Down_Timer.  This requires an extension to<span class="delete"> the VRRP</span>
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   normal Active_Down_Timer.  This<span class="insert"> mechanism</span> requires an extension to
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   protocol.
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   VRRP.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   This can be achieved by defining a new type in the VRRP Advert
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   This is achieved by assigning BACKUP ADVERTISEMENT to Type 2 in the
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   packet, and allowing VRRP peers to build a peer table in any of the
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Type field of the VRRP packet and allowing VRRP peers to build a peer
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   operational state, Active or Backup.
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">  <span class="insert"> table in either</span> operational state, Active or Backup.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">3.1.  Extension to VRRP protocol
+</td>
+        <td>&nbsp;</td>
+        <td class="right">3.1.  Extension to VRRP protocol
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   In this mode of operation VRRP peers learn the adjacent routers.  <span class="delete">In</span>
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   In this mode of operation<span class="insert">,</span> VRRP peers learn the adjacent routers.  <span class="insert">To</span>
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">  <span class="delete"> order to</span> build the peer table, all Backup Routers periodically send
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   build the peer table, all Backup Routers periodically send<span class="insert"> VRRP</span>
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">  <span class="delete"> VRRP Advert</span> packets with the <span class="delete">t</span>ype field set to BACKUP ADVERTISEMENT
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   packets with the <span class="insert">T</span>ype field set to <span class="insert">Type 2 (</span>BACKUP ADVERTISEMENT<span class="insert">), as</span>
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   as defined in Section 3.3 of this document.  The VRRP Active router
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   defined in Section 3.3.  The VRRP Active Router continues to send
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   will still continue to send packets with the Advert type as
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   packets with the Type field set to Type 1 (ADVERTISEMENT), as defined
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   ADVERTISEMENT as defined in the VRRP protocol.  For a given Virtual
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   by VRRP.  For a given Virtual Router, a Critical BFD Session is
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   Router, a Critical BFD Session is formed only between the current
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   formed only between the current Active Router and the selected
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   Active Router and the selected Critical Backup.  This is to maintain
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Critical Backup.  This restriction maintains interoperability with
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   inter-operability with peers complying to VRRP protocol.
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   VRRP peers.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   Additionally, Advert packets sent <span class="delete">from</span> Backup <span class="delete">Pe</span>ers must not<span class="delete"> use the</span>
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   Additionally, Advert<span class="insert">isement</span> packets sent <span class="insert">by</span> Backup <span class="insert">Rout</span>ers must not
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   Virtual <span class="delete">r</span>outer MAC address as the source address.  <span class="delete">Inst</span>e<span class="delete">ad it m</span>us<span class="delete">t</span>
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">  <span class="insert"> use the</span> Virtual <span class="insert">R</span>outer MAC address as the source address.  <span class="insert">Th</span>e<span class="insert">y </span>us<span class="insert">e</span>
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   use the Interface MAC address as the source address from which the
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   the MAC address of the interface that sends the packet.  The Active
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   packet is sent from.  This is because the source MAC override feature
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Router uses the Virtual Router MAC address as the source address of
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   is used by the Active to send Advert packets from the Virtual Router
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Advertisement packets.  This use keeps the bridging cache on LAN
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   MAC address, which is used to keep the bridging cache on LAN switches
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   and bridging devices <span class="delete">refresh</span>ed with the destination port for<span class="delete"> the</span>
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">  <span class="insert"> switches</span> and bridging devices <span class="insert">updat</span>ed with the destination port for
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   Virtual Router MAC.
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">  <span class="insert"> the</span> Virtual Router MAC<span class="insert"> address</span>.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">3.2.  VRRP Peer Table
+</td>
+        <td>&nbsp;</td>
+        <td class="right">3.2.  VRRP Peer Table
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   VRRP peers form the peer table by learning the source address of the
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   VRRP peers form the peer table by learning the source address of the
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   enclosing IPv4 or IPv6 packet carrying an ADVERTISEMENT or BACKUP
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   enclosing IPv4 or IPv6 packet carrying an ADVERTISEMENT or BACKUP
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   ADVERTISEMENT.  The peer-table entry and BFD endpoint use the primary
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   ADVERTISEMENT.  The peer-table entry and BFD endpoint use the primary
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   IPv4 source address for IPv4 or the interface link-local source
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   IPv4 source address for IPv4 or the interface link-local source
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   address for IPv6.  The protected IPvX addresses carried in the VRRP
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   address for IPv6.  The protected IPvX addresses carried in the VRRP
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   packet are not used as BFD endpoints.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   packet are not used as BFD endpoints.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   A peer entry should be removed from the peer table if Advert is not
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   A peer-table entry records the peer source address, VRRP role,
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   received from a peer for a period of (3 * the Advert interval).
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   priority, received advertisement interval, and expiry timer.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Reception of an accepted Type 1 packet with nonzero priority marks
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   the sender as the current Active peer and cancels that sender&#x27;s
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Backup peer expiry timer.  Reception of an accepted BACKUP
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   ADVERTISEMENT marks the sender as a Backup peer unless that endpoint
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   is the current Active peer.  A BACKUP ADVERTISEMENT from the current
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Active peer MUST NOT change its role, start a Backup peer timer, or
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   make it a Critical Backup candidate.  The local router MUST NOT
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   insert itself in the peer table or use itself as a BFD endpoint.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   When the local router is in Backup state, however, its own priority
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   and primary IPvX source address participate in the Critical Backup
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   ranking so that it can determine whether it is the selected Backup.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Each Backup peer has an independent expiry timer.  On receipt of an
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   accepted BACKUP ADVERTISEMENT with a nonzero priority, the receiver
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   MUST save that packet&#x27;s Backup_Adver_Interval and reset that peer&#x27;s
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   timer to three times the saved value.  When the timer expires, the
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   receiver MUST remove only that peer and recalculate the Critical
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Backup.  Type 1 Active-peer liveness continues to use
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Active_Down_Timer and Skew_Time as specified in [RFC9568]; a Backup-
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   peer expiry MUST NOT change Active_Down_Timer.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">3.3.  VRRP BACKUP ADVERTISEMENT <span class="delete">Packet </span>Type
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">3.3.  VRRP BACKUP ADVERTISEMENT Type<span class="insert"> Field</span>
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   The following figure shows the VRRP packet a<span class="delete">s</span> defined in<span class="delete"> VRRP</span>
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   The following figure shows the VRRP packet <span class="insert">form</span>a<span class="insert">t</span> defined in
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   [RFC9568]<span class="delete"> RFC</span>.
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   [RFC9568].
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">     0                   1                   2                   3
+</td>
+        <td>&nbsp;</td>
+        <td class="right">     0                   1                   2                   3
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+</td>
+        <td>&nbsp;</td>
+        <td class="right">     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+</td>
+        <td>&nbsp;</td>
+        <td class="right">    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">    |             IPv4 Fields or IPv6 Fields                        |
+</td>
+        <td>&nbsp;</td>
+        <td class="right">    |             IPv4 Fields or IPv6 Fields                        |
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   ...                                                             ...
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   ...                                                             ...
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">    |                                                               |
+</td>
+        <td>&nbsp;</td>
+        <td class="right">    |                                                               |
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+</td>
+        <td>&nbsp;</td>
+        <td class="right">    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">    |Version| Type  | Virtual Rtr ID|    Priority   |Count IPvX Addr|
+</td>
+        <td>&nbsp;</td>
+        <td class="right">    |Version| Type  | Virtual Rtr ID|    Priority   |Count IPvX Addr|
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">&nbsp;</td>
+        <td>&nbsp;</td>
+        <td class="right">&nbsp;</td>
+      </tr>
+      <tr id="context-2">
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-2">
+           <small>Skipping</small>
+          </a>
+        </th>
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-2">
+           <small>Skipping</small>
+          </a>
+        </th>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">    +                                                               +
+</td>
+        <td>&nbsp;</td>
+        <td class="right">    +                                                               +
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">    +                                                               +
+</td>
+        <td>&nbsp;</td>
+        <td class="right">    +                                                               +
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">    +                                                               +
+</td>
+        <td>&nbsp;</td>
+        <td class="right">    +                                                               +
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">    |                                                               |
+</td>
+        <td>&nbsp;</td>
+        <td class="right">    |                                                               |
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">    +                                                               +
+</td>
+        <td>&nbsp;</td>
+        <td class="right">    +                                                               +
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">    |                                                               |
+</td>
+        <td>&nbsp;</td>
+        <td class="right">    |                                                               |
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+</td>
+        <td>&nbsp;</td>
+        <td class="right">    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   The <span class="delete">t</span>ype field specifies the type of th<span class="delete">is</span> VRRP packet.  T<span class="delete">he t</span>ype
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   The <span class="insert">T</span>ype field specifies the type of th<span class="insert">e</span> VRRP packet.  Type<span class="insert"> 1</span>
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   field can have two values.  Type 1 (ADVERTISEMENT) is used by the
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   (ADVERTISEMENT) is used by the VRRP Active Router.  Type 2 (BACKUP
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   VRRP Active Router.  Type 2 (BACKUP ADVERTISEMENT) is used by the
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   ADVERTISEMENT) is used by a VRRP Backup Router.  A VRRP Backup Router
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   VRRP Backup router.  This is to distinguish the packets sent by the
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   places Backup_Advertisement_Interval in the Max Advert Int field of a
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   VRRP backup Router.  VRRP Backup fills Backup_Advertisement_Interval
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   BACKUP ADVERTISEMENT.  The remaining fields are unchanged.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   in the Max Advert Int of BACKUP ADVERTISEMENT packet.  Rest of the
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   fields in Advert packet remain the same.
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">      1 ADVERTISEMENT
+</td>
+        <td>&nbsp;</td>
+        <td class="right">      1 ADVERTISEMENT
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">      2 BACKUP ADVERTISEMENT
+</td>
+        <td>&nbsp;</td>
+        <td class="right">      2 BACKUP ADVERTISEMENT
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   A packet with unknown type MUST be discarded.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   A packet with unknown type MUST be discarded.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   A BACKUP ADVERTISEMENT carries the protected IPvX address list for
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   A BACKUP ADVERTISEMENT carries the protected IPvX address list for
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   the same Virtual Router, consistent with the normal ADVERTISEMENT
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   the same Virtual Router, consistent with the normal ADVERTISEMENT
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   format.  This retains the configuration-consistency and
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   format.  This retains the configuration-consistency and
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   troubleshooting capability described in Sections 5.2.9 and 7.1 of
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   troubleshooting capability described in Sections 5.2.9 and 7.1 of
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   [RFC9568].  As specified in Section 5.2.5 of [RFC9568], the minimum
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   [RFC9568].  As specified in Section 5.2.5 of [RFC9568], the minimum
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   IPvX Addr Count is one and an advertisement with a count of zero MUST
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   IPvX Addr Count is one and an advertisement with a count of zero MUST
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   be ignored.  The protected IPvX addresses are not BFD endpoints.  The
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   be ignored.  The protected IPvX addresses are not BFD endpoints.  The
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   BFD endpoint is derived from the source address of the enclosing IPv4
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   BFD endpoint is derived from the source address of the enclosing IPv4
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   or IPv6 packet: the primary IPv4 address for IPv4 or the interface
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   or IPv6 packet: the primary IPv4 address for IPv4 or the interface
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   link-local address for IPv6.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   link-local address for IPv6.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   A BACKUP ADVERTISEMENT sender uses Priority 1 through 255 while it is
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   in the Backup state.  Priority 0 withdraws only the sender from the
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Backup peer table.  On receipt of an otherwise valid BACKUP
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   ADVERTISEMENT with Priority 0, the receiver MUST remove the sender&#x27;s
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   entry, cancel that entry&#x27;s Backup_Down_Timer, and recalculate the
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Critical Backup.  It MUST NOT change Active_Down_Timer as a result.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">3.4.  Sample configuration
+</td>
+        <td>&nbsp;</td>
+        <td class="right">3.4.  Sample configuration
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   The following figure shows a simple network with three VRRP routers
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   The following figure shows a simple network with three VRRP routers
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   implementing one virtual router.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   implementing one virtual router.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">       +-----------+     +-----------+      +-----------+
+</td>
+        <td>&nbsp;</td>
+        <td class="right">       +-----------+     +-----------+      +-----------+
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">       |   Rtr1    |     |   Rtr2    |      |   Rtr3    |
+</td>
+        <td>&nbsp;</td>
+        <td class="right">       |   Rtr1    |     |   Rtr2    |      |   Rtr3    |
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">       |(AR VRID=1)|     |(BR VRID=1)|      |(BR VRID=1)|
+</td>
+        <td>&nbsp;</td>
+        <td class="right">       |(AR VRID=1)|     |(BR VRID=1)|      |(BR VRID=1)|
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">&nbsp;</td>
+        <td>&nbsp;</td>
+        <td class="right">&nbsp;</td>
+      </tr>
+      <tr id="context-3">
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-3">
+           <small>Skipping</small>
+          </a>
+        </th>
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-3">
+           <small>Skipping</small>
+          </a>
+        </th>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">                       BR    =  Backup Router
+</td>
+        <td>&nbsp;</td>
+        <td class="right">                       BR    =  Backup Router
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">                       PR    =  VRRP Router priority
+</td>
+        <td>&nbsp;</td>
+        <td class="right">                       PR    =  VRRP Router priority
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">                       VRID  =  VRRP Router ID
+</td>
+        <td>&nbsp;</td>
+        <td class="right">                       VRID  =  VRRP Router ID
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">                       VRIPVX=  IPv4 or IPv6 address protected by
+</td>
+        <td>&nbsp;</td>
+        <td class="right">                       VRIPVX=  IPv4 or IPv6 address protected by
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">                                the VRRP Router
+</td>
+        <td>&nbsp;</td>
+        <td class="right">                                the VRRP Router
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">                       B,C,D =  Interface IPv4 or IPv6 address of
+</td>
+        <td>&nbsp;</td>
+        <td class="right">                       B,C,D =  Interface IPv4 or IPv6 address of
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">                                the Virtual Router
+</td>
+        <td>&nbsp;</td>
+        <td class="right">                                the Virtual Router
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   In the above configuration there are three routers on the LAN
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   In this configuration, three routers on the LAN protect an IPv4 or
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   protecting an IPv4 or IPv6 address associated to a Virtual Router ID
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   IPv6 address associated with Virtual Router ID 1.  Rtr1 is the Active
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   1.  Rtr1 is the Active router since it has the highest priority
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Router because it has a higher priority than Rtr2 and Rtr3.  When the
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   compared to Rtr2 and Rtr3.  Now if peer learning extension is enabled
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   peer-learning extension is enabled on all peers, Rtr1 sends an
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   on all the peers.  Rtr1 will send the Advert packet with type field
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Advertisement packet with the Type field set to 1.  Rtr2 and Rtr3
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   set to 1.  While Rtr2 and Rtr3 will send the Advert packet with type
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   send Advertisement packets with the Type field set to 2 (BACKUP
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   field set to 2.  In the above configuration the peer table built at
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   ADVERTISEMENT).  The peer tables built at each router are shown
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   each router is shown below:
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   below:
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Rtr1 Peer table
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Rtr1 Peer table
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   +------------------------------------+
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   +------------------------------------+
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   |  Peer Address  |     Priority      |
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   |  Peer Address  |     Priority      |
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   +------------------------------------+
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   +------------------------------------+
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   |     C          |       150         |
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   |     C          |       150         |
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   +------------------------------------+
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   +------------------------------------+
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   |     D          |       100         |
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   |     D          |       100         |
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   +------------------------------------+
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   +------------------------------------+
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Rtr2 Peer table
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Rtr2 Peer table
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   +------------------------------------+
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   +------------------------------------+
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   |  Peer Address  |     Priority      |
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   |  Peer Address  |     Priority      |
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   +------------------------------------+
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   +------------------------------------+
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   |     B          |       200         |
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   |     B          |       200         |
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   +------------------------------------+
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   +------------------------------------+
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   |     D          |       100         |
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   |     D          |       100         |
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   +------------------------------------+
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   +------------------------------------+
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">&nbsp;</td>
+        <td>&nbsp;</td>
+        <td class="right">&nbsp;</td>
+      </tr>
+      <tr id="context-4">
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-4">
+           <small>Skipping</small>
+          </a>
+        </th>
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-4">
+           <small>Skipping</small>
+          </a>
+        </th>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Backup Routers have equal priority, the one with the highest primary
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Backup Routers have equal priority, the one with the highest primary
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   IPvX source address is selected.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   IPvX source address is selected.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   For a given Virtual Router, the Critical BFD Session is formed only
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   For a given Virtual Router, the Critical BFD Session is formed only
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   between the current Active Router and the selected Critical Backup.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   between the current Active Router and the selected Critical Backup.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Only the selected Critical Backup acts upon an Up-to-Down transition
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Only the selected Critical Backup acts upon an Up-to-Down transition
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   of the Critical BFD Session.  It immediately transitions to Active
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   of the Critical BFD Session.  It immediately transitions to Active
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   and sends a Type 1 ADVERTISEMENT.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   and sends a Type 1 ADVERTISEMENT.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Other Backup Routers MUST NOT act upon that BFD failure.  They remain
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Other Backup Routers MUST NOT act upon that BFD failure.  They remain
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   in Backup state and continue using the normal Active_Down_Timer,
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   in Backup state and continue using the normal Active_Down_Timer,
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   including the Skew_Time procedures defined by [RFC9568].  They will
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   including the Skew_Time procedures defined by [RFC9568].  They will
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   normally receive the new Active Router&#x27;s immediate Type 1
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   normally receive the new Active Router&#x27;s immediate Type 1
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   ADVERTISEMENT before their timers expire.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   ADVERTISEMENT before their timers expire.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   A Backup Router MUST map an Up-to-Down transition of the Critical BFD
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   A Backup Router MUST map an Up-to-Down transition of the Critical BFD
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Session to an Active-Down event only when the local router is the
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Session to an Active-Down event only when the local router is the
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   currently selected Critical Backup for that Virtual Router.  A Backup
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   currently selected Critical Backup for that Virtual Router.  A Backup
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Router that is not the Critical Backup MUST NOT change its VRRP state
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Router that is not the Critical Backup MUST NOT change its VRRP state
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   as a result of that BFD session-state transition.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   as a result of that BFD session-state transition.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">3.6.  Protocol State Machine
+</td>
+        <td>&nbsp;</td>
+        <td class="right">3.6.  Protocol State Machine
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">&nbsp;</td>
+        <td>&nbsp;</td>
+        <td class="right">&nbsp;</td>
+      </tr>
+      <tr id="context-5">
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-5">
+           <small>Skipping</small>
+          </a>
+        </th>
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-5">
+           <small>Skipping</small>
+          </a>
+        </th>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Critical_Backup                Procedure outlined in section 3.4
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Critical_Backup                Procedure outlined in section 3.4
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">                                  of this document is used to
+</td>
+        <td>&nbsp;</td>
+        <td class="right">                                  of this document is used to
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">                                  determine the Critical_Backup at
+</td>
+        <td>&nbsp;</td>
+        <td class="right">                                  determine the Critical_Backup at
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">                                  each VRRP Instance.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">                                  each VRRP Instance.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Critical_BFD_Session           The Critical BFD Session is
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Critical_BFD_Session           The Critical BFD Session is
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">                                  the session between
+</td>
+        <td>&nbsp;</td>
+        <td class="right">                                  the session between
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">                                  the VRRP Active and Critical_Backup.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">                                  the VRRP Active and Critical_Backup.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">3.6.2.  Timers
+</td>
+        <td>&nbsp;</td>
+        <td class="right">3.6.2.  Timers
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Following timers are added to the VRRP protocol to support this mode
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Following timers are added to the VRRP protocol to support this mode
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   of operation.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   of operation.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Backup_Down_Timer          Timer that fires when BACKUP ADVERTISEMENT
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Backup_Down_Timer          Timer that fires when BACKUP ADVERTISEMENT
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">                              has not been heard from a backup peer for
+</td>
+        <td>&nbsp;</td>
+        <td class="right">                              has not been heard from a backup peer for
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">                              Backup_Down_Interval.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">                              Backup_Down_Interval.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Backup_Adver_Timer         Timer that fires to trigger sending of
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Backup_Adver_Timer         Timer that fires to trigger sending of
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">                              BACKUP ADVERTISEMENT based on
+</td>
+        <td>&nbsp;</td>
+        <td class="right">                              BACKUP ADVERTISEMENT based on
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">                              Backup_Advertisement_Interval.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">                              Backup_Advertisement_Interval.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">&nbsp;</td>
+        <td>&nbsp;</td>
+        <td class="right">&nbsp;</td>
+      </tr>
+      <tr id="context-6">
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-6">
+           <small>Skipping</small>
+          </a>
+        </th>
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-6">
+           <small>Skipping</small>
+          </a>
+        </th>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">  (735) endwhile // Backup state
+</td>
+        <td>&nbsp;</td>
+        <td class="right">  (735) endwhile // Backup state
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">3.6.3.3.  Active
+</td>
+        <td>&nbsp;</td>
+        <td class="right">3.6.3.3.  Active
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Following state machine replaces the state machine outlined in
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Following state machine replaces the state machine outlined in
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   section 6.4.3 of [RFC9568]
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   section 6.4.3 of [RFC9568]
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   (800) While in this state, a VRRP router MUST do the following:
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   (800) While in this state, a VRRP router MUST do the following:
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">      (805) - If the protected IPvX address is an IPv4 address, then:
+</td>
+        <td>&nbsp;</td>
+        <td class="right">      (805) - If the protected IPvX address is an IPv4 address, then:
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">         (810) + MUST respond to ARP requests for the IPv4 address(es)
+</td>
+        <td>&nbsp;</td>
+        <td class="right">         (810) + MUST respond to ARP requests for the IPv4 address(es)
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">         associated with the virtual router.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">         associated with the virtual router.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">      (815) - else // ipv6
+</td>
+        <td>&nbsp;</td>
+        <td class="right">      (815) - else // ipv6
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">&nbsp;</td>
+        <td>&nbsp;</td>
+        <td class="right">&nbsp;</td>
+      </tr>
+      <tr id="context-7">
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-7">
+           <small>Skipping</small>
+          </a>
+        </th>
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-7">
+           <small>Skipping</small>
+          </a>
+        </th>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">         (1205) + BootStrap Critical_BFD_Session with Critical_Backup
+</td>
+        <td>&nbsp;</td>
+        <td class="right">         (1205) + BootStrap Critical_BFD_Session with Critical_Backup
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">      (1210) - endif // BFD session transition
+</td>
+        <td>&nbsp;</td>
+        <td class="right">      (1210) - endif // BFD session transition
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   (1215) endwhile // in Active
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   (1215) endwhile // in Active
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">4.  Scalability Considerations
+</td>
+        <td>&nbsp;</td>
+        <td class="right">4.  Scalability Considerations
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   To reduce the number of packets generated at a regular interval,
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   To reduce the number of packets sent periodically, BACKUP
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   Backup Advert packets may be sent at a reduced rate as compared to
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   ADVERTISEMENT packets may be sent less frequently than ADVERTISEMENT
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">  <span class="delete"> Advert</span> packets sent by the VRRP Active.
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   packets sent by the VRRP Active<span class="insert"> Router</span>.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">5.  Operational Considerations
+</td>
+        <td>&nbsp;</td>
+        <td class="right">5.  Operational Considerations
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   A VRRP peer that forms a member of this Virtual Router, but does not
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   A VRRP peer that forms a member of this Virtual Router, but does not
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   support this feature or extension must be configured with the lowest
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   support this feature or extension must be configured with the lowest
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   priority, and will only operate as the Router of last resort on
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   priority, and will only operate as the Router of last resort on
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   failure of all other VRRP routers supporting this functionality.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   failure of all other VRRP routers supporting this functionality.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   The mechanism defined by this document augments, rather than
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   The mechanism defined by this document augments, rather than
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">&nbsp;</td>
+        <td>&nbsp;</td>
+        <td class="right">&nbsp;</td>
+      </tr>
+      <tr id="context-8">
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-8">
+           <small>Skipping</small>
+          </a>
+        </th>
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-8">
+           <small>Skipping</small>
+          </a>
+        </th>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   mechanism.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   mechanism.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   The Operational Issues in Section 8 of [RFC9568] and the Operational
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   The Operational Issues in Section 8 of [RFC9568] and the Operational
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Considerations in Section 7 of [RFC5880] apply to this mechanism.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Considerations in Section 7 of [RFC5880] apply to this mechanism.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   The generic BFD application guidance in [RFC5882], particularly its
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   The generic BFD application guidance in [RFC5882], particularly its
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   description of BFD as an advisory service to client protocols, also
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   description of BFD as an advisory service to client protocols, also
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   applies.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   applies.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   This <span class="delete">Draf</span>t does not preclude the possibility of the peer table<span class="delete"> being</span>
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   This <span class="insert">documen</span>t does not preclude the possibility of the peer table
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   populated by means of manual configuration, instead of using<span class="delete"> the</span>
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">  <span class="insert"> being</span> populated by means of manual configuration, instead of using
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   BACKUP ADVERTISEMENT <span class="delete">as </span>defined by the<span class="delete"> Draf</span>t.
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">  <span class="insert"> the</span> BACKUP ADVERTISEMENT defined by th<span class="insert">is docum</span>e<span class="insert">n</span>t.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">6.  Applicability to VRRPv2
+</td>
+        <td>&nbsp;</td>
+        <td class="right">6.  Applicability to VRRPv2
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   The workings of this Draft can be extended to VRRPv2 defined in
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   The mechanism in this document can be extended to VRRPv2, as defined
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   RFC3768, with the introduction of BACKUP ADVERTISEMENT and <span class="delete">P</span>e<span class="delete">er</span>
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">  <span class="insert"> in</span> RFC<span class="insert"> </span>3768, with the introduction of BACKUP ADVERTISEMENT and <span class="insert">th</span>e
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   Table as outlined in the Draft.
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   peer table described in this document.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">7.  IANA Considerations
+</td>
+        <td>&nbsp;</td>
+        <td class="right">7.  IANA Considerations
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   This document requests IANA<span class="delete"> to</span> create a new name<span class="delete"> </span>space<span class="delete"> that is to be</span>
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   This document requests <span class="insert">that </span>IANA create a<span class="insert">nd manage a</span> new namespace
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   managed by IANA.  The document defines a new VRRP Packet Type.  The
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   for the values in the VRRP packet Type field.  The Type field values
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   VRRP Packet Types are discussed below.
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   are listed below.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   a) Type 1 (ADVERTISEMENT) defined in <span class="delete">s</span>ection 5.2.2 of [RFC9568]
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   a) Type 1 (ADVERTISEMENT) defined in <span class="insert">S</span>ection 5.2.2 of [RFC9568]
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   b) Type 2 (BACKUP ADVERTISEMENT) defined in <span class="delete">s</span>ection 3.3 of this
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   b) Type 2 (BACKUP ADVERTISEMENT) defined in <span class="insert">S</span>ection 3.3 of this
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   document
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   document
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">7.1.  A New Name<span class="delete"> S</span>pace for VRRP Packet Types
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">7.1.  A New Name<span class="insert">s</span>pace for VRRP Packet Type<span class="insert"> Field Value</span>s
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   This document defines in Section 3.3 a &quot;BACKUP ADVERTISEMENT&quot; VRRP
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   This document assigns &quot;BACKUP ADVERTISEMENT&quot; to Type 2 in the VRRP
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   Packet Type.  The new name space has to be created by the IANA and
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   packet Type field.  IANA is requested to create and maintain this new
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   they will maintain this new name space.  The field for this namespace
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   namespace.  The field for this namespace is 4 bits, and the IANA
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">  <span class="delete"> is 4-Bits, and IANA</span> guidelines for assignments for this field are as
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   guidelines for assignments for this field are as<span class="insert"> follows:</span>
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   follows:
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">       ADVERTISEMENT             1
+</td>
+        <td>&nbsp;</td>
+        <td class="right">       ADVERTISEMENT             1
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">       BACKUP ADVERTISEMENT      2
+</td>
+        <td>&nbsp;</td>
+        <td class="right">       BACKUP ADVERTISEMENT      2
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">       Unassigned               3-15
+</td>
+        <td>&nbsp;</td>
+        <td class="right">       Unassigned               3-15
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   Future allocations of values in this name<span class="delete"> </span>space are to be assigned by
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   Future allocations of values in this namespace are to be assigned by
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   IANA using the &quot;Specification Required&quot; policy defined in [IANA-CONS]
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   IANA using the &quot;Specification Required&quot; policy defined in [IANA-CONS]
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">8.  Implementation Status
+</td>
+        <td>&nbsp;</td>
+        <td class="right">8.  Implementation Status
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   This section is to be removed before publishing as an RFC.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   This section is to be removed before publishing as an RFC.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   This section records the status of known implementations of the
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   This section records the status of known implementations of the
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   protocol defined by this specification at the time <span class="delete">of posting of </span>this
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   protocol defined by this specification at the time this<span class="insert"> Internet-</span>
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   <span class="delete">Internet-</span>Draft.  The description of implementations in this section
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   Draft<span class="insert"> was posted</span>.  The description of implementations in this section
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   is intended to assist the IETF in its decision processe<span class="delete">s i</span>n
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   is intended to assist the IETF in its decision<span class="insert">-making</span> process<span class="insert"> wh</span>en
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   progressing drafts to RFCs.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   progressing drafts to RFCs.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   Please note that the listing of any individual implementation here
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Listing an individual implementation here does not imply endorsement
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   does not imply endorsement by the IETF.  Furthermore, no effort has
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   by the IETF.  Furthermore, no effort has been made to verify the
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   been spent to verify the information presented here that was supplied
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   information supplied by IETF contributors.  This information is not
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   by IETF contributors.  This is not intended as, and must not be
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   intended as, and must not be construed as, a catalog of available
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   construed to be, a catalog of available implementations or their
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   implementations or their features.  Other implementations may exist.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   features.  Readers are advised to note that other implementations may
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   exist.
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   There is a prototype implementation of this draft that has been
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   There is a prototype implementation of this draft that has been
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   completed and verified.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   completed and verified.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">9.  Security Considerations
+</td>
+        <td>&nbsp;</td>
+        <td class="right">9.  Security Considerations
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   <span class="delete">S</span>ecurity considerations <span class="delete">discussed </span>in [RFC9568]<span class="delete">,</span> [RFC5880]<span class="delete">,</span> apply to
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   <span class="insert">The s</span>ecurity considerations in [RFC9568]<span class="insert"> and</span> [RFC5880] apply to<span class="insert"> this</span>
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   this document.  There are no additional security considerations
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   document.  This document identifies no additional security
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   identified by this draft.
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   considerations.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">10.  Acknowledgements
+</td>
+        <td>&nbsp;</td>
+        <td class="right">10.  Acknowledgements
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   The authors gratefully acknowledge the contributions of Gerry Meyer<span class="delete">,</span>
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   The authors gratefully acknowledge the contributions of Gerry Meyer
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   and Mouli Chandramouli, for their contributions to the draft.  The
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   and Mouli Chandramouli.  The authors would also like to thank Jeffrey
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   authors will also like to thank Jeffrey Haas, Maik Pfeil, Chris
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Haas, Maik Pfeil, Chris Bowers, Vengada Prasad Govindan, and
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   Bowers, Vengada Prasad Govindan and Alexander Vainshtein for their
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   Alexander Vainshtein for their comments and suggestions.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"><span class="delete">   comments and suggestions.
+</span></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   The authors would also like to thank Michael P, Paul Wouters,
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   The authors would also like to thank Michael P, Paul Wouters,
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Yingzhen Qu, Acee Lindem, and Zhaohui Zhang for their reviews,
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Yingzhen Qu, Acee Lindem, and Zhaohui Zhang for their reviews,
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   comments, and suggestions.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   comments, and suggestions.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">11.  References
+</td>
+        <td>&nbsp;</td>
+        <td class="right">11.  References
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">11.1.  Normative References
+</td>
+        <td>&nbsp;</td>
+        <td class="right">11.1.  Normative References
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   [IANA-CONS]
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   [IANA-CONS]
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">              Narten, T. and H. Alvestrand, &quot;Guidelines for Writing an
+</td>
+        <td>&nbsp;</td>
+        <td class="right">              Narten, T. and H. Alvestrand, &quot;Guidelines for Writing an
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">              IANA Considerations Section in RFCs&quot;, RFC 8126, 1998,
+</td>
+        <td>&nbsp;</td>
+        <td class="right">              IANA Considerations Section in RFCs&quot;, RFC 8126, 1998,
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">              &lt;https://www.rfc-editor.org/rfc/rfc8126&gt;.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">              &lt;https://www.rfc-editor.org/rfc/rfc8126&gt;.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   [RFC2119]  Bradner, S., &quot;Key words for use in RFCs to Indicate
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   [RFC2119]  Bradner, S., &quot;Key words for use in RFCs to Indicate
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">              Requirement Levels&quot;, RFC 2119, 1997,
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">              Requirement Levels&quot;, <span class="insert">BCP 14, </span>RFC 2119, 1997,
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">              &lt;https://www.rfc-editor.org/rfc/rfc2119&gt;.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">              &lt;https://www.rfc-editor.org/rfc/rfc2119&gt;.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   [RFC5880]  Katz, D. and D. Ward, &quot;Bidirectional Forwarding Detection
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   [RFC5880]  Katz, D. and D. Ward, &quot;Bidirectional Forwarding Detection
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">              (BFD)&quot;, RFC 5880, 2010,
+</td>
+        <td>&nbsp;</td>
+        <td class="right">              (BFD)&quot;, RFC 5880, 2010,
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">              &lt;https://www.rfc-editor.org/rfc/rfc5880&gt;.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">              &lt;https://www.rfc-editor.org/rfc/rfc5880&gt;.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   [RFC5881]  Katz, D. and D. Ward, &quot;Bidirectional Forwarding Detection
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   [RFC5881]  Katz, D. and D. Ward, &quot;Bidirectional Forwarding Detection
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">              (BFD) for IPv4 and IPv6 (Single Hop)&quot;, RFC 5881, 2010,
+</td>
+        <td>&nbsp;</td>
+        <td class="right">              (BFD) for IPv4 and IPv6 (Single Hop)&quot;, RFC 5881, 2010,
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">              &lt;https://www.rfc-editor.org/rfc/rfc5881&gt;.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">              &lt;https://www.rfc-editor.org/rfc/rfc5881&gt;.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">   [RFC8174]  Leiba, B., &quot;Ambiguity of Uppercase vs Lowercase in RFC
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">              2119 Key Words&quot;, BCP 14, RFC 8174, DOI 10.17487/RFC8174,
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"><span class="insert">              May 2017, &lt;https://www.rfc-editor.org/info/rfc8174&gt;.
+</span></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock"></td>
+        <td>&nbsp;</td>
+        <td class="rblock"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   [RFC9568]  Lindem, A. and A. Dogra, &quot;Virtual Router Redundancy
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   [RFC9568]  Lindem, A. and A. Dogra, &quot;Virtual Router Redundancy
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">              Protocol (VRRP) Version 3 for IPv4 and IPv6&quot;, RFC 9568,
+</td>
+        <td>&nbsp;</td>
+        <td class="right">              Protocol (VRRP) Version 3 for IPv4 and IPv6&quot;, RFC 9568,
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">              2024, &lt;https://www.rfc-editor.org/rfc/rfc9568&gt;.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">              2024, &lt;https://www.rfc-editor.org/rfc/rfc9568&gt;.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">11.2.  Informative References
+</td>
+        <td>&nbsp;</td>
+        <td class="right">11.2.  Informative References
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   [NISTIR8366]
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   [NISTIR8366]
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">              &quot;Guidance for NIST Staff on Using Inclusive Language in
+</td>
+        <td>&nbsp;</td>
+        <td class="right">              &quot;Guidance for NIST Staff on Using Inclusive Language in
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">              Documentary Standards,National Institute of Standards and
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">              Documentary Standards,<span class="insert"> </span>National Institute of Standards and
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">              Technology (NIST) Interagency or Internal Report 8366&quot;,
+</td>
+        <td>&nbsp;</td>
+        <td class="right">              Technology (NIST) Interagency or Internal Report 8366&quot;,
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">              NISTIR 8366, April 2021,
+</td>
+        <td>&nbsp;</td>
+        <td class="right">              NISTIR 8366, April 2021,
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">              &lt;https://doi.org/10.6028/NIST.IR.8366&gt;.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">              &lt;https://doi.org/10.6028/NIST.IR.8366&gt;.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   [RFC5882]  Katz, D. and D. Ward, &quot;Generic Application of
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   [RFC5882]  Katz, D. and D. Ward, &quot;Generic Application of
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">              Bidirectional Forwarding Detection (BFD)&quot;, RFC 5882, June
+</td>
+        <td>&nbsp;</td>
+        <td class="right">              Bidirectional Forwarding Detection (BFD)&quot;, RFC 5882, June
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">              2010, &lt;https://www.rfc-editor.org/info/rfc5882&gt;.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">              2010, &lt;https://www.rfc-editor.org/info/rfc5882&gt;.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">&nbsp;</td>
+        <td>&nbsp;</td>
+        <td class="right">&nbsp;</td>
+      </tr>
+      <tr id="context-9">
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-9">
+           <small>Skipping</small>
+          </a>
+        </th>
+        <td></td>
+        <th class="change" scope="col">
+          <a href="#context-9">
+           <small>Skipping</small>
+          </a>
+        </th>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Nitish Gupta
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Nitish Gupta
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Palo Alto Networks, Inc.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Palo Alto Networks, Inc.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   3000 Tannery Way
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   3000 Tannery Way
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Santa Clara,  95054
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Santa Clara,  95054
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   United States
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   United States
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Phone: +1 408 753 4000
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Phone: +1 408 753 4000
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Email: nitgupta@paloaltonetworks.com
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Email: nitgupta@paloaltonetworks.com
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="lblock">   URI:   paloaltonetworks.com/
+</td>
+        <td>&nbsp;</td>
+        <td class="rblock">   URI:   <span class="insert">https://www.</span>paloaltonetworks.com/
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Aditya Dogra
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Aditya Dogra
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Cisco Systems, Inc.
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Cisco Systems, Inc.
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Sarjapur Outer Ring Road
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Sarjapur Outer Ring Road
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Bangalore 560103
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Bangalore 560103
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   India
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   India
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   Email: addogra@cisco.com
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   Email: addogra@cisco.com
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">   URI:   http://www.cisco.com/
+</td>
+        <td>&nbsp;</td>
+        <td class="right">   URI:   http://www.cisco.com/
+</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="left">
+</td>
+        <td>&nbsp;</td>
+        <td class="right">
+</td>
+      </tr>
+      </tbody>
+    </table></body>
+</html>
