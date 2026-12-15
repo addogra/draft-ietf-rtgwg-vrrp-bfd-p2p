@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-13T11:42:24.593832+00:00",
+  "timestamp": "2026-12-15T18:19:56.426089+00:00",
   "repo": "addogra/draft-ietf-rtgwg-vrrp-bfd-p2p",
   "labels": [
     {
@@ -56,24 +56,26 @@
       "id": "PR_kwDOIunMR88AAAABVuxP2A",
       "title": "Prepare draft-ietf-rtgwg-vrrp-bfd-p2p-06 for review",
       "url": "https://github.com/addogra/draft-ietf-rtgwg-vrrp-bfd-p2p/pull/1",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "addogra",
       "authorAssociation": "OWNER",
       "assignees": [],
       "labels": [],
       "body": "## Changes in -06\n\n- Correct grammar, terminology, capitalization, references, and author metadata.\n- Clarify that BACKUP ADVERTISEMENT is a VRRP packet with the existing Type field set to 2. It is not a different packet format.\n- Clarify the VRRP peer-table contents and processing:\n  - record the peer source address, VRRP role, priority, received advertisement interval, and expiry timer;\n  - mark an accepted Type 1 sender as the current Active peer;\n  - prevent a BACKUP ADVERTISEMENT from the current Active peer from changing its role or becoming a Critical Backup candidate;\n  - exclude the local router from its own peer table and BFD endpoint selection;\n  - include the local Backup Router in Critical Backup ranking;\n  - maintain an independent expiry timer for each Backup peer; and\n  - remove only the expired Backup peer without changing `Active_Down_Timer`.\n- Define Priority 0 for a BACKUP ADVERTISEMENT as withdrawal of only the sender. The receiver removes that sender, cancels its `Backup_Down_Timer`, recalculates the Critical Backup, and does not change `Active_Down_Timer`.\n- Retain the -05 state machine without changes.\n- Add the current BCP 14 requirements-language reference and correct related editorial text.\n\n## Review files\n\n- Update the canonical editor source with the proposed -06 text.\n- Add frozen -06 XML and plain-text review files.\n- Add the IETF HTML diff from -05 to -06.\n\n## Validation\n\n- `xmllint`: both XML files are well formed.\n- `xml2rfc`: the -06 XML renders successfully.\n- `idnits`: no nits found.\n- `git diff --check`: passed.\n- State-machine block: byte-identical to -05.\n\n## Scope\n\nThis PR is for author review only. It does not submit the draft to the IETF Datatracker or create a release tag.\n",
       "createdAt": "2026-12-10T11:24:00Z",
-      "updatedAt": "2026-12-13T04:50:12Z",
+      "updatedAt": "2026-12-14T03:55:37Z",
       "baseRepository": "addogra/draft-ietf-rtgwg-vrrp-bfd-p2p",
       "baseRefName": "main",
       "baseRefOid": "8d12bb855406505c805c08d44adcde5ffac93ebf",
       "headRepository": "addogra/draft-ietf-rtgwg-vrrp-bfd-p2p",
       "headRefName": "review/draft-ietf-rtgwg-vrrp-bfd-p2p-06",
       "headRefOid": "87bc4e61be42226054fe3c0871b765846e74929e",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-14T03:55:37Z",
+      "mergedAt": "2026-12-14T03:55:37Z",
+      "mergedBy": "addogra",
+      "mergeCommit": {
+        "oid": "f12e257205216b14c6bbe6066b2096b371d49359"
+      },
       "comments": [],
       "reviews": []
     }
